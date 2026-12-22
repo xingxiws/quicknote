@@ -1,0 +1,84 @@
+# 随手记
+
+随手记是一款完全离线的一日一页记事 App：能写文字、画/贴/拍图片、用本机离线语音输入，按时间自动识别提醒，还有今日、本周、本月总结和本地农历黄历。
+
+- 应用名：随手记
+- 版本：1.0.69（versionCode 72）
+- 包名：`com.xingxi.shousuiji`
+- 系统要求：Android 8.0 及以上（minSdk 26）
+- 网络权限：无
+- 本仓库只包含当前发布的普通版。
+
+## 界面预览
+
+应用内有五套外观（纸页、极简、夜墨、竹青、靛夜）；使用说明和主题选择都能在右上角菜单打开。下面两张是用应用主题和字体渲染的界面示意，示例数据，不是实机截图：
+
+| 纸页 | 夜墨 |
+| --- | --- |
+| ![纸页](screenshots/01-paper.png) | ![夜墨](screenshots/02-night.png) |
+
+## 功能
+
+- 日期页：今天一页，左右滑动翻到前一天或后一天；每条记录可勾选完成，之前未完成的会带到今天，支持展开和收起。
+- 记录：底部输入文字或用离线中文语音输入；每条可编辑、删除、移到便签。
+- 时间提醒：记录里的“明天八点”“本周五早九点”“12 月 20 日 15:30”等会解析成提醒时间，使用系统闹钟级调度；可点提醒标注取消。
+- 便签抽屉：文字便签和多图便签；支持搜索、粘贴、长按拖动排序、拍照、插图、全屏缩放、裁剪、旋转、删图。
+- 备份：便签抽屉右上角可导出 ZIP（文字、图片、创建时间、修改时间），可导入自己的 ZIP 或旧 JSON 备份；导入按内容去重，不删除现有便签。
+- 本地黄历：日期下方显示农历、干支生肖、节日和“宜/忌”，全部离线计算。
+- 总结：顶部可看今日总结，右上角可看本周、本月总结；支持五套外观和四档内容字体大小。
+- 完全离线：没有账号、云同步、广告或统计分析。
+
+## 安装
+
+1. 下载本仓库的 [`apk/随手记.apk`](apk/随手记.apk)。
+2. 如果手机提示，允许当前文件管理器安装未知来源应用，然后点击 APK 安装。
+3. 首次使用语音时允许麦克风；要收到提醒，请允许通知，并在系统提示时允许“闹钟和提醒”（精确闹钟）权限。
+4. 旧版同一签名普通版可以直接覆盖安装，时间和便签数据保留。
+
+如果你下载的是源码 ZIP，里面不包含 APK；安装包单独在交付文件或 GitHub 仓库的 `apk/` 目录。
+
+## 需要的权限
+
+| 权限 | 用途 |
+| --- | --- |
+| `android.permission.RECORD_AUDIO` | 仅在点大话筒或便签编辑器的“语音输入”时录制声音，用于本机离线识别；不保存录音原件 |
+| `android.permission.POST_NOTIFICATIONS` | 提醒时间到了、每晚小结提醒 |
+| `android.permission.RECEIVE_BOOT_COMPLETED` | 重启手机后恢复已设置的提醒 |
+| `android.permission.SCHEDULE_EXACT_ALARM` | 让提醒尽量准点；部分 Android 版本还要在系统设置里允许“闹钟和提醒” |
+
+应用没有 `INTERNET` 权限，也不申请位置、通讯录或存储卡权限（插图走系统文件选择器，照片由系统相机应用提供）。
+
+## 从源码构建
+
+环境：JDK 17、Android SDK Platform 35、Android SDK Build-Tools 35.0.0；工程使用 Android Gradle Plugin 8.7.3 和 Gradle Wrapper 8.9。
+
+```bash
+# 在项目根目录；Android Studio 会自动生成 local.properties
+./gradlew :app:assembleDebug
+# 输出：app/build/outputs/apk/debug/app-debug.apk
+```
+
+离线语音运行库和模型已经放在 `app/libs/`、`app/src/main/assets/sherpa/`，不需要联网下载语音模型；因此源码包和 APK 都比较大。发布版签名密钥不包含在仓库里：
+
+```bash
+cp keystore.properties.example keystore.properties
+# 填入自己的 .jks 路径、口令和别名
+./gradlew :app:assembleRelease
+```
+
+## 源码结构
+
+- `app/src/main/java/com/xingxi/shousuiji/`：日期页、便签、提醒、黄历、离线语音和总结
+- `app/src/main/res/`：图标、动画、颜色、字符串和界面资源
+- `app/src/main/assets/`：字体、许可、使用说明，以及离线语音模型
+- `app/libs/`：sherpa-onnx、Kotlin 标准库、lunar-java
+- `licenses/`、`THIRD_PARTY_NOTICES.md`：第三方组件许可
+- `screenshots/`：README 截图（如已生成）
+
+## 第三方组件
+
+离线语音使用 sherpa-onnx（Apache 2.0）和 ONNX Runtime（MIT）；Kotlin 标准库为 Apache 2.0；黄历使用 lunar-java（MIT）；字体为霞鹜文楷（SIL OFL 1.1）。完整许可文本见 `licenses/` 和 `THIRD_PARTY_NOTICES.md`。应用代码本身的权利归作者所有，第三方组件遵循各自许可。
+
+## 数据和备份
+
+日期记录和便签保存在本机应用私有目录。卸载或清除应用数据会删除这些内容；请先用便签抽屉的“导出”保存备份。备份只包含便签抽屉里的文字和图片，不包含日期页时间线；备份文件是明文，请自行保管。
