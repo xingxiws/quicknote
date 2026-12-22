@@ -84,3 +84,12 @@ cp keystore.properties.example keystore.properties
 ## 数据和备份
 
 日期记录和便签保存在本机应用私有目录。卸载或清除应用数据会删除这些内容；请先用便签抽屉的“导出”保存备份。备份只包含便签抽屉里的文字和图片，不包含日期页时间线；备份文件是明文，请自行保管。
+
+---
+
+## English
+
+Quick Note (随手记) is a fully offline Android daily-notes + memo app. It combines a date-based timeline with a memo drawer: write text, add photos from the gallery, take a photo and insert it directly into a memo, offline Chinese voice input, time reminders, local Chinese calendar, and daily/weekly/monthly summaries. The UI is Chinese only for now. The app requests no network permission.
+
+- Package: `com.xingxi.shousuiji` · Android 8.0+
+- Download: [apk/随手记.apk](apk/随手记.apk)
