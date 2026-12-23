@@ -2256,13 +2256,6 @@ public class MainActivity extends Activity {
         title.setTypeface(Typeface.create(skin.face, Typeface.BOLD));
         titleRow.addView(title, new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        ImageView catIcon = new ImageView(this);
-        catIcon.setImageResource(R.drawable.cat_about);
-        catIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        catIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams catLp = new LinearLayout.LayoutParams(dp(28), dp(28));
-        catLp.leftMargin = dp(8);
-        titleRow.addView(catIcon, catLp);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tlp.topMargin = dp(14);
@@ -2271,15 +2264,28 @@ public class MainActivity extends Activity {
         TextView version = new TextView(this);
         String versionName = appVersionName();
         version.setText("随手记" + (versionName.isEmpty() ? "" : " " + versionName)
-                + " · " + BuildInfo.STAMP);
+                + " · " + BuildInfo.STAMP + "\n作者：xingxi by DSH Go");
         version.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         version.setTextColor(skin.sub);
         version.setTypeface(skin.face);
         version.setLetterSpacing(0.06f);
-        LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(
+        version.setLineSpacing(0f, 1.25f);
+        LinearLayout metaRow = new LinearLayout(this);
+        metaRow.setOrientation(LinearLayout.HORIZONTAL);
+        metaRow.setGravity(Gravity.CENTER_VERTICAL);
+        metaRow.addView(version, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        ImageView catIcon = new ImageView(this);
+        catIcon.setImageResource(R.drawable.cat_about);
+        catIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        catIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams catLp = new LinearLayout.LayoutParams(dp(64), dp(64));
+        catLp.leftMargin = dp(12);
+        metaRow.addView(catIcon, catLp);
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        vlp.topMargin = dp(3);
-        card.addView(version, vlp);
+        mlp.topMargin = dp(10);
+        card.addView(metaRow, mlp);
 
         TextView appearance = new TextView(this);
         appearance.setText("当前外观：" + skinDisplayName());
@@ -2299,8 +2305,7 @@ public class MainActivity extends Activity {
         body.setText("版本记录：\n\n"
                 + Changelog.TEXT
                 + "\n黄历：lunar-java（MIT，6tail）\n"
-                + "字体：霞鹜文楷 (LXGW WenKai, SIL OFL 1.1)\n"
-                + "作者：xingxi by DSH Go");
+                + "字体：霞鹜文楷 (LXGW WenKai, SIL OFL 1.1)");
         body.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         body.setTextColor(skin.text);
         body.setTypeface(skin.face);
