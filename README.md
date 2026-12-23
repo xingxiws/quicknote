@@ -5,7 +5,7 @@
 **它是“随手记 + 便签”二合一**：时间线按日期随手记，便签随时记、随时插照片，还能直接调起相机拍一张就插进便签里。
 
 - 应用名：随手记
-- 版本：1.0.69（versionCode 72）
+- 版本：1.1.01（versionCode 73）
 - 包名：`com.xingxi.shousuiji`
 - 系统要求：Android 8.0 及以上（minSdk 26）
 - 网络权限：无
@@ -28,6 +28,7 @@
 - 备份：便签抽屉右上角可导出 ZIP（文字、图片、创建时间、修改时间），可导入自己的 ZIP 或旧 JSON 备份；导入按内容去重，不删除现有便签。
 - 本地黄历：日期下方显示农历、干支生肖、节日和“宜/忌”，全部离线计算。
 - 总结：顶部可看今日总结，右上角可看本周、本月总结；支持五套外观和四档内容字体大小。
+- 关于页标题右侧有一枚小圆猫头像。
 - 完全离线：没有账号、云同步、广告或统计分析。
 
 ## 安装
@@ -89,7 +90,7 @@ cp keystore.properties.example keystore.properties
 
 ## English
 
-Quick Note (随手记) is a fully offline Android daily-notes + memo app. It combines a date-based timeline with a memo drawer: write text, add photos from the gallery, take a photo and insert it directly into a memo, offline Chinese voice input, time reminders, local Chinese calendar, and daily/weekly/monthly summaries. The UI is Chinese only for now. The app requests no network permission.
+Quick Note (随手记) is a fully offline Android daily-notes + memo app. It combines a date-based timeline with a memo drawer: write text, add photos from the gallery, take a photo and insert it directly into a memo, offline Chinese voice input, time reminders, local Chinese calendar, and daily/weekly/monthly summaries. The UI is Chinese only for now, and a tiny cat avatar sits beside the About title. The app requests no network permission.
 
 - Package: `com.xingxi.shousuiji` · Android 8.0+
 - Download: [apk/随手记.apk](apk/随手记.apk)

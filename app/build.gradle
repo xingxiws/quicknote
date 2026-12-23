@@ -16,8 +16,8 @@ android {
         applicationId "com.xingxi.shousuiji"
         minSdk 26
         targetSdk 34
-        versionCode 72
-        versionName "1.0.69"
+        versionCode 73
+        versionName "1.1.01"
     }
 
     signingConfigs {
@@ -56,4 +56,3 @@ dependencies {
     implementation files('libs/kotlin-stdlib-1.9.24.jar')
     implementation files('libs/lunar-1.7.8.jar')
 }
-

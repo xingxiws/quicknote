@@ -2246,15 +2246,27 @@ public class MainActivity extends Activity {
         card.setPadding(dp(20), dp(10), dp(20), dp(18));
         addSheetHandle(card);
 
+        LinearLayout titleRow = new LinearLayout(this);
+        titleRow.setOrientation(LinearLayout.HORIZONTAL);
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
         TextView title = new TextView(this);
         title.setText("关于");
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 21);
         title.setTextColor(skin.text);
         title.setTypeface(Typeface.create(skin.face, Typeface.BOLD));
+        titleRow.addView(title, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        ImageView catIcon = new ImageView(this);
+        catIcon.setImageResource(R.drawable.cat_about);
+        catIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        catIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams catLp = new LinearLayout.LayoutParams(dp(28), dp(28));
+        catLp.leftMargin = dp(8);
+        titleRow.addView(catIcon, catLp);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tlp.topMargin = dp(14);
-        card.addView(title, tlp);
+        card.addView(titleRow, tlp);
 
         TextView version = new TextView(this);
         String versionName = appVersionName();
