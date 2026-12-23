@@ -1,13 +1,14 @@
-# 随手记
+# 随手记 / Quick Note
 
-随手记是一款完全离线的一日一页记事 App：能写文字、画/贴/拍图片、用本机离线语音输入，按时间自动识别提醒，还有今日、本周、本月总结和本地农历黄历。
+随手记是一款完全离线的一日一页记事 App，支持软件内中英文切换：能写文字、画/贴/拍图片、用本机离线中文语音输入，按时间自动识别提醒，还有今日、本周、本月总结和本地农历黄历。
 
 **它是“随手记 + 便签”二合一**：时间线按日期随手记，便签随时记、随时插照片，还能直接调起相机拍一张就插进便签里。
 
-- 应用名：随手记
-- 版本：1.2.01（versionCode 74）
+- 应用名：随手记（中文）/ Quick Note（英文）
+- 版本：1.2.02（versionCode 75）
 - 包名：`com.xingxi.shousuiji`
 - 系统要求：Android 8.0 及以上（minSdk 26）
+- 语言：中文 / English，可在软件内通过右上角 ⋯ → Language / 语言 切换，并保存在本机
 - 网络权限：无
 - 本仓库只包含当前发布的普通版。
 
@@ -22,12 +23,13 @@
 ## 功能
 
 - 日期页：今天一页，左右滑动翻到前一天或后一天；每条记录可勾选完成，之前未完成的会带到今天，支持展开和收起。
-- 记录：底部输入文字或用离线中文语音输入；每条可编辑、删除、移到便签。
-- 时间提醒：记录里的“明天八点”“本周五早九点”“12 月 20 日 15:30”等会解析成提醒时间，使用系统闹钟级调度；可点提醒标注取消。
+- 记录：底部输入文字；中文界面支持离线中文语音输入，英文界面隐藏语音入口。每条可编辑、删除、移到便签。
+- 时间提醒：记录里的“明天八点”“本周五早九点”“12 月 20 日 15:30”等会解析成提醒时间，使用系统闹钟级调度；可点提醒标注取消。英文界面目前只识别数字日期时间（例如 `2026-12-24 08:00`），英文自然语言提醒暂不支持。
 - 便签与随手记二合一：文字便签和多图便签，可随时插入相册照片，也能调起相机当场拍照插入；支持搜索、粘贴、长按拖动排序、全屏缩放、裁剪、旋转、删图。
 - 备份：便签抽屉右上角可导出 ZIP（文字、图片、创建时间、修改时间），可导入自己的 ZIP 或旧 JSON 备份；导入按内容去重，不删除现有便签。
-- 本地黄历：日期下方显示农历、干支生肖、节日和“宜/忌”，全部离线计算。
+- 本地黄历：中文界面在日期下方显示农历、干支生肖、节日和“宜/忌”；英文界面只显示简单农历日期并隐藏干支生肖、节日和宜忌。全部离线计算。
 - 总结：顶部可看今日总结，右上角可看本周、本月总结；支持五套外观和四档内容字体大小。
+- 中英切换：首次打开跟随手机系统语言，选择保存在本机；切换语言不会翻译已经写下的记录和便签。英文界面应用名为 Quick Note；英文版暂不支持语音输入。
 - 关于页版本号、作者两行右侧居中有一枚 64dp 的小圆猫头像。
 - 完全离线：没有账号、云同步、广告或统计分析。
 
@@ -37,6 +39,7 @@
 2. 如果手机提示，允许当前文件管理器安装未知来源应用，然后点击 APK 安装。
 3. 首次使用语音时允许麦克风；要收到提醒，请允许通知，并在系统提示时允许“闹钟和提醒”（精确闹钟）权限。
 4. 旧版同一签名普通版可以直接覆盖安装，时间和便签数据保留。
+5. 安装后在右上角 ⋯ → Language / 语言 可以切换中英文。
 
 如果你下载的是源码 ZIP，里面不包含 APK；安装包单独在交付文件或 GitHub 仓库的 `apk/` 目录。
 
@@ -73,7 +76,7 @@ cp keystore.properties.example keystore.properties
 
 - `app/src/main/java/com/xingxi/shousuiji/`：日期页、便签、提醒、黄历、离线语音和总结
 - `app/src/main/res/`：图标、动画、颜色、字符串和界面资源
-- `app/src/main/assets/`：字体、许可、使用说明，以及离线语音模型
+- `app/src/main/assets/`：字体、许可、中文使用说明 `guide.md`、英文使用说明 `guide_en.md`，以及离线语音模型
 - `app/libs/`：sherpa-onnx、Kotlin 标准库、lunar-java
 - `licenses/`、`THIRD_PARTY_NOTICES.md`：第三方组件许可
 - `screenshots/`：README 截图（如已生成）
@@ -90,7 +93,10 @@ cp keystore.properties.example keystore.properties
 
 ## English
 
-Quick Note (随手记) is a fully offline Android daily-notes + memo app. It combines a date-based timeline with a memo drawer: write text, add photos from the gallery, take a photo and insert it directly into a memo, offline Chinese voice input, time reminders, local Chinese calendar, and daily/weekly/monthly summaries. The UI is Chinese only for now, and a 64dp cat avatar sits to the right of the version and author lines on the About page. The app requests no network permission.
+**Quick Note** (随手记) is a fully offline Android daily-notes and memo app. It combines a date-based timeline with a memo drawer: write text, add photos from the gallery, take a photo and insert it directly into a memo, use offline Chinese voice input in the Chinese interface, set time reminders, view a local Chinese almanac in the Chinese interface, and see daily, weekly, and monthly summaries.
 
-- Package: `com.xingxi.shousuiji` · Android 8.0+
+The app has an in-app Chinese/English switch (top-right ⋯ → Language / 语言); the first launch follows the phone's system language. In the English interface the app is called **Quick Note**, and existing notes and images are left as you wrote them. Voice input is not available in the English interface because the offline voice recognition is Chinese-only; switching back to Chinese restores it. The English interface shows only a simple lunar date, hiding the sexagenary cycle/zodiac, festivals, and auspicious/avoid entries. Reminders currently recognize numeric dates and times such as `2026-12-24 08:00`; English natural-language reminders are not yet supported.
+
+- Package: `com.xingxi.shousuiji` · Android 8.0+ · no network permission
 - Download: [apk/随手记.apk](apk/随手记.apk)
+- English user guide: [docs/UserGuide_EN.md](docs/UserGuide_EN.md)

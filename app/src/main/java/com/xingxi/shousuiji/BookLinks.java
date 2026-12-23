@@ -166,7 +166,7 @@ final class BookLinks {
             }
             ctx.startActivity(intent);
         } catch (Exception e) {
-            Toast.makeText(ctx, "没有可以打开链接的浏览器", Toast.LENGTH_SHORT).show();
+            Toast.makeText(ctx, L10n.tr("没有可以打开链接的浏览器"), Toast.LENGTH_SHORT).show();
         }
     }
 

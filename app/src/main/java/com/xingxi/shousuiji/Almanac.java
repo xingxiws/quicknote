@@ -39,6 +39,15 @@ final class Almanac {
         try {
             Solar solar = Solar.fromYmd(date.getYear(), date.getMonthValue(), date.getDayOfMonth());
             Lunar lunar = solar.getLunar();
+            if (L10n.isEnglish()) {
+                int month = lunar.getMonth();
+                info.lunar = (month < 0 ? "Leap lunar month " + (-month)
+                        : "Lunar month " + month) + ", day " + lunar.getDay();
+                info.yearZodiac = "";
+                info.festivals = "";
+                info.ok = true;
+                return info;
+            }
             info.lunar = "农历" + lunar.getMonthInChinese() + "月" + lunar.getDayInChinese();
             info.yearZodiac = lunar.getYearInGanZhi() + "年（" + lunar.getYearShengXiao() + "）";
             LinkedHashSet<String> raw = new LinkedHashSet<>();

@@ -46,8 +46,8 @@ public class NoteReminderReceiver extends BroadcastReceiver {
         NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
 
-        NotificationChannel channel = new NotificationChannel(CHANNEL, "记录提醒", NotificationManager.IMPORTANCE_HIGH);
-        channel.setDescription("随手记里写了时间后自动提醒");
+        NotificationChannel channel = new NotificationChannel(CHANNEL, L10n.tr("记录提醒"), NotificationManager.IMPORTANCE_HIGH);
+        channel.setDescription(L10n.tr("随手记里写了时间后自动提醒"));
         Uri sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
         if (sound != null) {
             AudioAttributes attrs = new AudioAttributes.Builder()
@@ -68,7 +68,7 @@ public class NoteReminderReceiver extends BroadcastReceiver {
 
         Notification n = new Notification.Builder(context, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notify)
-                .setContentTitle("时间到了")
+                .setContentTitle(L10n.tr("时间到了"))
                 .setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setContentIntent(pi)

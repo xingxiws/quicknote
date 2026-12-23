@@ -83,7 +83,7 @@ final class SherpaSpeechService {
             while (!stopRequested && !cancelled) {
                 int n = record.read(pcm, 0, pcm.length);
                 if (n < 0) {
-                    throw new IllegalStateException("录音读取失败");
+                    throw new IllegalStateException(L10n.tr("录音读取失败"));
                 }
                 if (n == 0) continue;
                 float[] samples = new float[n];
@@ -147,7 +147,7 @@ final class SherpaSpeechService {
         }
         if (r.getState() != AudioRecord.STATE_INITIALIZED) {
             r.release();
-            throw new IllegalStateException("麦克风没有准备好");
+            throw new IllegalStateException(L10n.tr("麦克风没有准备好"));
         }
         return r;
     }

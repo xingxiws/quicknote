@@ -36,7 +36,7 @@ public class ImageEditorActivity extends Activity {
         originalFile = getIntent().getStringExtra("file");
         currentBitmap = MemoImages.load(this, originalFile, MAX_EDIT_SIDE);
         if (currentBitmap == null) {
-            Toast.makeText(this, "图片不见了", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, L10n.tr("图片不见了"), Toast.LENGTH_SHORT).show();
             setResult(RESULT_CANCELED);
             finish();
             return;
@@ -59,7 +59,7 @@ public class ImageEditorActivity extends Activity {
         top.setGravity(Gravity.CENTER_VERTICAL);
         top.setPadding(dp(16), dp(10), dp(16), dp(6));
 
-        TextView cancel = button("取消", 0xFFB8B8B8, 16);
+        TextView cancel = button(L10n.tr("取消"), 0xFFB8B8B8, 16);
         cancel.setOnClickListener(v -> {
             setResult(RESULT_CANCELED);
             finish();
@@ -67,7 +67,7 @@ public class ImageEditorActivity extends Activity {
         top.addView(cancel, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         TextView title = new TextView(this);
-        title.setText("编辑图片");
+        title.setText(L10n.tr("编辑图片"));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
         title.setTextColor(Color.WHITE);
         title.setTypeface(skin.face);
@@ -75,7 +75,7 @@ public class ImageEditorActivity extends Activity {
         top.addView(title, new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView spacer = new TextView(this);
-        spacer.setText("取消");
+        spacer.setText(L10n.tr("取消"));
         spacer.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         spacer.setTextColor(Color.TRANSPARENT);
         spacer.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -102,13 +102,13 @@ public class ImageEditorActivity extends Activity {
         bottom.setOrientation(LinearLayout.HORIZONTAL);
         bottom.setGravity(Gravity.CENTER);
         bottom.setPadding(dp(8), dp(4), dp(8), dp(14));
-        ImageView rotateLeft = rotationButton(R.drawable.ic_rotate_left, "向左旋转");
+        ImageView rotateLeft = rotationButton(R.drawable.ic_rotate_left, L10n.tr("向左旋转"));
         rotateLeft.setOnClickListener(v -> rotate(-90));
-        ImageView rotateRight = rotationButton(R.drawable.ic_rotate_right, "向右旋转");
+        ImageView rotateRight = rotationButton(R.drawable.ic_rotate_right, L10n.tr("向右旋转"));
         rotateRight.setOnClickListener(v -> rotate(90));
-        cropBtn = button("裁剪", Color.WHITE, 16);
+        cropBtn = button(L10n.tr("裁剪"), Color.WHITE, 16);
         cropBtn.setOnClickListener(v -> toggleCrop());
-        TextView save = button("保存", skin.accent, 16);
+        TextView save = button(L10n.tr("保存"), skin.accent, 16);
         save.setOnClickListener(v -> saveAndFinish());
         bottom.addView(rotateLeft, toolParams());
         bottom.addView(rotateRight, toolParams());
@@ -156,14 +156,14 @@ public class ImageEditorActivity extends Activity {
 
     private void updateHint() {
         if (cropView.isCropMode()) {
-            hintView.setText("在图片上拖出要保留的区域，再点「完成裁剪」");
-            cropBtn.setText("完成裁剪");
+            hintView.setText(L10n.tr("在图片上拖出要保留的区域，再点「完成裁剪」"));
+            cropBtn.setText(L10n.tr("完成裁剪"));
         } else if (dirty) {
-            hintView.setText("可继续旋转或裁剪，完成后点保存");
-            cropBtn.setText("裁剪");
+            hintView.setText(L10n.tr("可继续旋转或裁剪，完成后点保存"));
+            cropBtn.setText(L10n.tr("裁剪"));
         } else {
-            hintView.setText("用两侧箭头调整方向；点「裁剪」框选保留区域");
-            cropBtn.setText("裁剪");
+            hintView.setText(L10n.tr("用两侧箭头调整方向；点「裁剪」框选保留区域"));
+            cropBtn.setText(L10n.tr("裁剪"));
         }
     }
 
@@ -228,7 +228,7 @@ public class ImageEditorActivity extends Activity {
             setResult(RESULT_OK, result);
             finish();
         } catch (Exception e) {
-            Toast.makeText(this, "图片保存失败", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, L10n.tr("图片保存失败"), Toast.LENGTH_SHORT).show();
         }
     }
 

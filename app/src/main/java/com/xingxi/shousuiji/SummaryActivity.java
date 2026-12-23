@@ -36,7 +36,7 @@ import java.util.List;
 
 public class SummaryActivity extends Activity {
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm");
-    private static final String[] WEEKDAYS = {"周一", "周二", "周三", "周四", "周五", "周六", "周日"};
+    private static final String[] WEEKDAYS = {L10n.tr("周一"), L10n.tr("周二"), L10n.tr("周三"), L10n.tr("周四"), L10n.tr("周五"), L10n.tr("周六"), L10n.tr("周日")};
 
     private MainActivity.Skin skin;
     private LocalDate day;
@@ -77,7 +77,7 @@ public class SummaryActivity extends Activity {
                 rangeEnd = today.with(TemporalAdjusters.lastDayOfMonth());
             }
             day = today;
-            subject = weekMode ? "本周" : "本月";
+            subject = weekMode ? L10n.tr("本周") : L10n.tr("本月");
             NoteDb db = new NoteDb(this);
             List<NoteDb.Note> notes = db.byRange(rangeStart.toString(), rangeEnd.toString());
             db.close();
@@ -85,7 +85,7 @@ public class SummaryActivity extends Activity {
             return;
         }
         if (day.isAfter(today)) day = today;
-        subject = day.equals(today) ? "今天" : "这一天";
+        subject = day.equals(today) ? L10n.tr("今天") : L10n.tr("这一天");
 
         NoteDb db = new NoteDb(this);
         List<NoteDb.Note> notes = db.byDay(day.toString());
@@ -128,7 +128,7 @@ public class SummaryActivity extends Activity {
         top.setOrientation(LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.CENTER_VERTICAL);
         TextView brand = new TextView(this);
-        brand.setText("随手记 · 总结");
+        brand.setText(L10n.tr("随手记 · 总结"));
         brand.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         brand.setTextColor(skin.sub);
         brand.setLetterSpacing(0.12f);
@@ -141,7 +141,7 @@ public class SummaryActivity extends Activity {
         close.setBackground(roundBg(skin.chipBg, 21));
         close.setClickable(true);
         close.setOnClickListener(v -> finish());
-        close.setContentDescription("关闭总结");
+        close.setContentDescription(L10n.tr("关闭总结"));
         top.addView(close, new LinearLayout.LayoutParams(dp(42), dp(42)));
         content.addView(top, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -149,9 +149,9 @@ public class SummaryActivity extends Activity {
         // header
         TextView overline = new TextView(this);
         if (rangeMode) {
-            overline.setText(weekMode ? "本周总结" : "本月总结");
+            overline.setText(weekMode ? L10n.tr("本周总结") : L10n.tr("本月总结"));
         } else {
-            overline.setText(day.equals(today) ? "今日总结" : "这一天的总结");
+            overline.setText(day.equals(today) ? L10n.tr("今日总结") : L10n.tr("这一天的总结"));
         }
         overline.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         overline.setTextColor(skin.accent);
@@ -183,7 +183,7 @@ public class SummaryActivity extends Activity {
 
         TextView week = new TextView(this);
         if (rangeMode) {
-            week.setText(weekMode ? "周一到周日" : rangeDateText());
+            week.setText(weekMode ? L10n.tr("周一到周日") : rangeDateText());
         } else {
             week.setText(weekdayText(day));
         }
@@ -247,8 +247,8 @@ public class SummaryActivity extends Activity {
         percent.setTypeface(Typeface.DEFAULT_BOLD);
         TextView percentLabel = new TextView(this);
         percentLabel.setText(total == 0
-                ? (rangeMode ? "还没有记录" : (day.equals(today) ? "还没记" : "没有记录"))
-                : "办完");
+                ? (rangeMode ? L10n.tr("还没有记录") : (day.equals(today) ? L10n.tr("还没记") : L10n.tr("没有记录")))
+                : L10n.tr("办完"));
         percentLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         percentLabel.setTextColor(withAlpha(skin.onAccent, 200));
         percentLabel.setGravity(Gravity.CENTER);
@@ -262,17 +262,17 @@ public class SummaryActivity extends Activity {
         heroText.setOrientation(LinearLayout.VERTICAL);
         TextView heroCount = new TextView(this);
         heroCount.setText(total == 0
-                ? (rangeMode ? "还没有记录" : (day.equals(today) ? "今天还没记" : "没有记录"))
-                : "记了 " + total + " 条");
+                ? (rangeMode ? L10n.tr("还没有记录") : (day.equals(today) ? L10n.tr("今天还没记") : L10n.tr("没有记录")))
+                : L10n.tr("记了 ") + total + L10n.tr(" 条"));
         heroCount.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
         heroCount.setTypeface(Typeface.create(skin.face, Typeface.BOLD));
         heroCount.setTextColor(skin.onAccent);
         heroText.addView(heroCount);
         TextView heroSub = new TextView(this);
         heroSub.setText(total == 0
-                ? (rangeMode ? (weekMode ? "本周还没有记录" : "本月还没有记录")
-                        : (day.equals(today) ? "写一句，或者说一句都行" : "这一天没有记录"))
-                : "办完 " + done + " 条 · 待完成 " + undone + " 条");
+                ? (rangeMode ? (weekMode ? L10n.tr("本周还没有记录") : L10n.tr("本月还没有记录"))
+                        : (day.equals(today) ? L10n.tr("写一句，或者说一句都行") : L10n.tr("这一天没有记录")))
+                : L10n.tr("办完 ") + done + L10n.tr(" 条 · 待完成 ") + undone + L10n.tr(" 条"));
         heroSub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         heroSub.setTextColor(withAlpha(skin.onAccent, 215));
         LinearLayout.LayoutParams hslp = new LinearLayout.LayoutParams(
@@ -304,8 +304,8 @@ public class SummaryActivity extends Activity {
 
         TextView narrativeLabel = new TextView(this);
         narrativeLabel.setText(rangeMode
-                ? (weekMode ? "本周的总体" : "本月的总体")
-                : (day.equals(today) ? "今天的总体" : "这一天的总体"));
+                ? (weekMode ? L10n.tr("本周的总体") : L10n.tr("本月的总体"))
+                : (day.equals(today) ? L10n.tr("今天的总体") : L10n.tr("这一天的总体")));
         narrativeLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         narrativeLabel.setTextColor(skin.accent);
         narrativeLabel.setLetterSpacing(0.1f);
@@ -330,16 +330,16 @@ public class SummaryActivity extends Activity {
         }
 
         if (!pending.isEmpty()) {
-            addSectionHeader(content, rangeMode ? "待完成" : "要做的", pending.size() + " 条", true);
+            addSectionHeader(content, rangeMode ? L10n.tr("待完成") : L10n.tr("要做的"), pending.size() + L10n.tr(" 条"), true);
             addNoteCard(content, pending);
         }
         if (!notes.isEmpty()) {
-            addSectionHeader(content, "记下的", notes.size() + " 条", false);
+            addSectionHeader(content, L10n.tr("记下的"), notes.size() + L10n.tr(" 条"), false);
             addNoteCard(content, notes);
         }
 
         TextView back = new TextView(this);
-        back.setText(!rangeMode && total == 0 && day.equals(today) ? "去记一笔" : "回到随手记");
+        back.setText(!rangeMode && total == 0 && day.equals(today) ? L10n.tr("去记一笔") : L10n.tr("回到随手记"));
         back.setGravity(Gravity.CENTER);
         back.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         back.setTextColor(skin.onAccent);
@@ -359,31 +359,31 @@ public class SummaryActivity extends Activity {
                                   int total, int done, int undone, int remindCount, long nextRemind) {
         StringBuilder sb = new StringBuilder();
         if (total == 0) {
-            sb.append(subject).append(day.equals(today) ? "还没有记录。写一句，或者说一句都行。" : "没有记录。");
+            sb.append(subject).append(day.equals(today) ? L10n.tr("还没有记录。写一句，或者说一句都行。") : L10n.tr("没有记录。"));
             if (!carry.isEmpty()) {
-                sb.append(" 前几天还有 ").append(carry.size()).append(" 条待完成。");
+                sb.append(L10n.tr(" 前几天还有 ")).append(carry.size()).append(L10n.tr(" 条待完成。"));
             }
             return sb.toString();
         }
 
         if (undone == 0) {
-            sb.append(subject).append("记的 ").append(total).append(" 条都办完了。");
+            sb.append(subject).append(L10n.tr("记的 ")).append(total).append(L10n.tr(" 条都办完了。"));
         } else if (done == 0) {
-            sb.append(subject).append("记了 ").append(total).append(" 条，都待完成。");
+            sb.append(subject).append(L10n.tr("记了 ")).append(total).append(L10n.tr(" 条，都待完成。"));
         } else {
-            sb.append(subject).append("记了 ").append(total).append(" 条，办完 ")
-                    .append(done).append(" 条，还有 ").append(undone).append(" 条待完成。");
+            sb.append(subject).append(L10n.tr("记了 ")).append(total).append(L10n.tr(" 条，办完 "))
+                    .append(done).append(L10n.tr(" 条，还有 ")).append(undone).append(L10n.tr(" 条待完成。"));
         }
         if (day.equals(today) && !carry.isEmpty()) {
-            sb.append(" 加上前几天带过来的，现在共有 ")
-                    .append(undone + carry.size()).append(" 条待完成。");
+            sb.append(L10n.tr(" 加上前几天带过来的，现在共有 "))
+                    .append(undone + carry.size()).append(L10n.tr(" 条待完成。"));
         }
         if (remindCount > 0) {
             if (nextRemind != Long.MAX_VALUE) {
-                sb.append(" 有 ").append(remindCount).append(" 条设了提醒，最近一条是 ")
+                sb.append(L10n.tr(" 有 ")).append(remindCount).append(L10n.tr(" 条设了提醒，最近一条是 "))
                         .append(reminderText(nextRemind)).append("。");
             } else {
-                sb.append(" 有 ").append(remindCount).append(" 条设过提醒。");
+                sb.append(L10n.tr(" 有 ")).append(remindCount).append(L10n.tr(" 条设过提醒。"));
             }
         }
 
@@ -397,15 +397,15 @@ public class SummaryActivity extends Activity {
             String first = timeOf(minTs);
             String last = timeOf(maxTs);
             if (first.equals(last)) {
-                sb.append(" 都记在 ").append(first).append("。");
+                sb.append(L10n.tr(" 都记在 ")).append(first).append("。");
             } else {
-                sb.append(" 从 ").append(first).append(" 记到 ").append(last).append("。");
+                sb.append(L10n.tr(" 从 ")).append(first).append(L10n.tr(" 记到 ")).append(last).append("。");
             }
         } else {
-            sb.append(" 记在 ").append(timeOf(minTs)).append("。");
+            sb.append(L10n.tr(" 记在 ")).append(timeOf(minTs)).append("。");
         }
         if (day.equals(today) && undone == 0 && carry.isEmpty()) {
-            sb.append(" 今天可以收工了。");
+            sb.append(L10n.tr(" 今天可以收工了。"));
         }
         return sb.toString();
     }
@@ -414,20 +414,20 @@ public class SummaryActivity extends Activity {
                                        int undone, int remindCount, long nextRemind) {
         StringBuilder sb = new StringBuilder();
         if (total == 0) {
-            sb.append(subject).append("还没有记录。");
+            sb.append(subject).append(L10n.tr("还没有记录。"));
             return sb.toString();
         }
         HashSet<String> days = new HashSet<>();
         for (NoteDb.Note n : notes) days.add(n.day);
-        sb.append(subject).append("记了 ").append(total).append(" 条，办完 ")
-                .append(done).append(" 条，待完成 ").append(undone).append(" 条。")
-                .append(" 分布在 ").append(days.size()).append(" 天。");
+        sb.append(subject).append(L10n.tr("记了 ")).append(total).append(L10n.tr(" 条，办完 "))
+                .append(done).append(L10n.tr(" 条，待完成 ")).append(undone).append(L10n.tr(" 条。"))
+                .append(L10n.tr(" 分布在 ")).append(days.size()).append(L10n.tr(" 天。"));
         if (remindCount > 0) {
             if (nextRemind != Long.MAX_VALUE) {
-                sb.append(" 有 ").append(remindCount).append(" 条设了提醒，最近一条是 ")
+                sb.append(L10n.tr(" 有 ")).append(remindCount).append(L10n.tr(" 条设了提醒，最近一条是 "))
                         .append(reminderText(nextRemind)).append("。");
             } else {
-                sb.append(" 有 ").append(remindCount).append(" 条设过提醒。");
+                sb.append(L10n.tr(" 有 ")).append(remindCount).append(L10n.tr(" 条设过提醒。"));
             }
         }
         return sb.toString();
@@ -549,7 +549,7 @@ public class SummaryActivity extends Activity {
     private String shortDate(String dayStr) {
         try {
             LocalDate d = LocalDate.parse(dayStr);
-            return d.getMonthValue() + "月" + d.getDayOfMonth() + "日";
+            return d.getMonthValue() + L10n.tr("月") + d.getDayOfMonth() + L10n.tr("日");
         } catch (Exception e) {
             return dayStr;
         }
@@ -560,22 +560,26 @@ public class SummaryActivity extends Activity {
     }
 
     private String monthTitle() {
-        String year = rangeStart.getYear() != today.getYear() ? rangeStart.getYear() + "年" : "";
-        return year + rangeStart.getMonthValue() + "月";
+        if (L10n.isEnglish()) {
+            return (rangeStart.getYear() != today.getYear() ? rangeStart.getYear() + "-" : "")
+                    + rangeStart.getMonthValue();
+        }
+        String year = rangeStart.getYear() != today.getYear() ? rangeStart.getYear() + L10n.tr("年") : "";
+        return year + rangeStart.getMonthValue() + L10n.tr("月");
     }
 
     private String dateText(LocalDate d) {
-        String base = d.getMonthValue() + "月" + d.getDayOfMonth() + "日";
-        if (d.getYear() != today.getYear()) base = d.getYear() + "年" + base;
+        String base = d.getMonthValue() + L10n.tr("月") + d.getDayOfMonth() + L10n.tr("日");
+        if (d.getYear() != today.getYear()) base = d.getYear() + L10n.tr("年") + base;
         return base;
     }
 
     private String weekdayText(LocalDate d) {
         String w = WEEKDAYS[d.getDayOfWeek().getValue() - 1];
         if (d.equals(today)) {
-            w = w + " · 今天";
+            w = w + L10n.tr(" · 今天");
         } else if (d.equals(today.minusDays(1))) {
-            w = w + " · 昨天";
+            w = w + L10n.tr(" · 昨天");
         }
         return w;
     }
@@ -586,12 +590,12 @@ public class SummaryActivity extends Activity {
         LocalDate d = t.toLocalDate();
         String dayLabel;
         if (d.equals(today)) {
-            dayLabel = "今天";
+            dayLabel = L10n.tr("今天");
         } else if (d.equals(today.plusDays(1))) {
-            dayLabel = "明天";
+            dayLabel = L10n.tr("明天");
         } else {
-            String year = d.getYear() != today.getYear() ? d.getYear() + "年" : "";
-            dayLabel = year + d.getMonthValue() + "月" + d.getDayOfMonth() + "日";
+            String year = d.getYear() != today.getYear() ? d.getYear() + L10n.tr("年") : "";
+            dayLabel = year + d.getMonthValue() + L10n.tr("月") + d.getDayOfMonth() + L10n.tr("日");
         }
         String hm = (t.getHour() < 10 ? "0" : "") + t.getHour()
                 + ":" + (t.getMinute() < 10 ? "0" : "") + t.getMinute();

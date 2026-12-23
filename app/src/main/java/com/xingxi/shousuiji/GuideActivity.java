@@ -54,14 +54,14 @@ public class GuideActivity extends Activity {
         back.setTypeface(skin.face);
         back.setGravity(Gravity.CENTER);
         back.setPadding(dp(10), 0, dp(12), dp(2));
-        back.setContentDescription("返回");
+        back.setContentDescription(L10n.tr("返回"));
         back.setClickable(true);
         back.setOnClickListener(v -> finish());
         bar.addView(back, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView title = new TextView(this);
-        title.setText("使用说明");
+        title.setText(L10n.tr("使用说明"));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
         title.setTextColor(skin.text);
         title.setTypeface(Typeface.create(skin.face, Typeface.BOLD));
@@ -88,10 +88,10 @@ public class GuideActivity extends Activity {
         setContentView(root);
 
         try {
-            renderGuide(content, readAsset("guide.md"));
+            renderGuide(content, readAsset(L10n.isEnglish() ? "guide_en.md" : "guide.md"));
         } catch (Exception e) {
             TextView error = new TextView(this);
-            error.setText("使用说明读取失败。");
+            error.setText(L10n.tr("使用说明读取失败。"));
             error.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
             error.setTextColor(skin.text);
             error.setTypeface(skin.face);

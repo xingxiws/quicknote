@@ -104,7 +104,7 @@ public class MainActivity extends Activity {
     private static final int MAX_MEMO_BACKUP_ENTRIES = 5000;
     private static final long MAX_MEMO_BACKUP_IMAGE_BYTES = 25L * 1024 * 1024;
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm");
-    private static final String[] WEEKDAYS = {"周一", "周二", "周三", "周四", "周五", "周六", "周日"};
+    private static final String[] WEEKDAYS = {L10n.tr("周一"), L10n.tr("周二"), L10n.tr("周三"), L10n.tr("周四"), L10n.tr("周五"), L10n.tr("周六"), L10n.tr("周日")};
     private static final String MODEL_ASSET = "vosk-model-small-cn-0.22.zip";
     private static final String MODEL_DIR_NAME = "vosk-model-small-cn-0.22";
 
@@ -433,18 +433,18 @@ public class MainActivity extends Activity {
 
         TextView drawerBtn = makeAction("☰", skin.sub, 20);
         drawerBtn.setOnClickListener(v -> openDrawer());
-        drawerBtn.setContentDescription("打开便签抽屉");
+        drawerBtn.setContentDescription(L10n.tr("打开便签抽屉"));
         topRow.addView(drawerBtn);
 
         TextView brand = new TextView(this);
-        brand.setText("随手记");
+        brand.setText(L10n.tr("随手记"));
         brand.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         brand.setTextColor(skin.sub);
         brand.setTypeface(skin.face);
         brand.setLetterSpacing(0.18f);
         topRow.addView(brand, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        todayBtn = makeAction("今天", skin.accent, 14);
+        todayBtn = makeAction(L10n.tr("今天"), skin.accent, 14);
         todayBtn.setOnClickListener(v -> {
             day = LocalDate.now();
             refresh(0, false);
@@ -452,7 +452,7 @@ public class MainActivity extends Activity {
         todayBtn.setVisibility(View.GONE);
         topRow.addView(todayBtn);
 
-        TextView summaryBtn = makeAction("本周总结", skin.accent, 14);
+        TextView summaryBtn = makeAction(L10n.tr("本周总结"), skin.accent, 14);
         summaryBtn.setOnClickListener(v -> showWeekSummary());
         topRow.addView(summaryBtn);
 
@@ -585,7 +585,7 @@ public class MainActivity extends Activity {
         input = new EditText(this);
         input.setBackground(roundBgStroke(skin.inputBg,
                 mix(skin.inputBg, skin.accent, 0.16f), 18));
-        setInputHint("随手记一句…");
+        setInputHint(L10n.tr("随手记一句…"));
         input.setTextColor(skin.text);
         input.setHintTextColor(skin.sub);
         input.setTextSize(TypedValue.COMPLEX_UNIT_SP, contentSp(17));
@@ -608,6 +608,7 @@ public class MainActivity extends Activity {
         inputBar.addView(micBtn, mlp);
         micBtn.setOnClickListener(v -> toggleVoice());
         setMicState(false);
+        if (L10n.isEnglish()) micBtn.setVisibility(View.GONE);
 
         TextView sendBtn = new TextView(this);
         sendBtn.setText("↑");
@@ -619,7 +620,7 @@ public class MainActivity extends Activity {
                 mix(skin.bg, skin.accent, 0.40f),
                 mix(skin.bg, skin.accent, 0.65f), 28));
         sendBtn.setElevation(dp(1));
-        sendBtn.setContentDescription("保存记录");
+        sendBtn.setContentDescription(L10n.tr("保存记录"));
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(dp(56), dp(56));
         slp.leftMargin = dp(8);
         inputBar.addView(sendBtn, slp);
@@ -670,37 +671,37 @@ public class MainActivity extends Activity {
         headerRow.setOrientation(LinearLayout.HORIZONTAL);
         headerRow.setGravity(Gravity.CENTER_VERTICAL);
         TextView drawerTitle = new TextView(this);
-        drawerTitle.setText("便签");
+        drawerTitle.setText(L10n.tr("便签"));
         drawerTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 29);
         drawerTitle.setTextColor(skin.text);
         drawerTitle.setTypeface(skin.face);
         drawerTitle.setLetterSpacing(0.06f);
         headerRow.addView(drawerTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView pasteBtn = new TextView(this);
-        pasteBtn.setText("粘贴");
+        pasteBtn.setText(L10n.tr("粘贴"));
         pasteBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         pasteBtn.setTextColor(skin.accent);
         pasteBtn.setPadding(dp(10), dp(8), dp(10), dp(8));
         pasteBtn.setClickable(true);
-        pasteBtn.setContentDescription("把剪贴板内容存成便签");
+        pasteBtn.setContentDescription(L10n.tr("把剪贴板内容存成便签"));
         pasteBtn.setOnClickListener(v -> pasteClipboardToMemo());
         headerRow.addView(pasteBtn);
         TextView exportBtn = new TextView(this);
-        exportBtn.setText("导出");
+        exportBtn.setText(L10n.tr("导出"));
         exportBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         exportBtn.setTextColor(skin.accent);
         exportBtn.setPadding(dp(10), dp(8), dp(10), dp(8));
         exportBtn.setClickable(true);
-        exportBtn.setContentDescription("导出便签备份");
+        exportBtn.setContentDescription(L10n.tr("导出便签备份"));
         exportBtn.setOnClickListener(v -> exportMemoBackup());
         headerRow.addView(exportBtn);
         TextView importBtn = new TextView(this);
-        importBtn.setText("导入");
+        importBtn.setText(L10n.tr("导入"));
         importBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         importBtn.setTextColor(skin.accent);
         importBtn.setPadding(dp(10), dp(8), dp(10), dp(8));
         importBtn.setClickable(true);
-        importBtn.setContentDescription("导入便签备份");
+        importBtn.setContentDescription(L10n.tr("导入便签备份"));
         importBtn.setOnClickListener(v -> importMemoBackup());
         headerRow.addView(importBtn);
         TextView addBtn = new TextView(this);
@@ -711,13 +712,13 @@ public class MainActivity extends Activity {
         addBtn.setBackground(roundBg(skin.accent, 22));
         addBtn.setClickable(true);
         addBtn.setOnClickListener(v -> newMemo());
-        addBtn.setContentDescription("新建便签");
+        addBtn.setContentDescription(L10n.tr("新建便签"));
         headerRow.addView(addBtn, new LinearLayout.LayoutParams(dp(44), dp(44)));
         drawerPanel.addView(headerRow, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         drawerSubtitle = new TextView(this);
-        drawerSubtitle.setText("不用提醒的，都放这里");
+        drawerSubtitle.setText(L10n.tr("不用提醒的，都放这里"));
         drawerSubtitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         drawerSubtitle.setTextColor(skin.sub);
         drawerSubtitle.setTypeface(skin.face);
@@ -732,8 +733,8 @@ public class MainActivity extends Activity {
         searchRow.setGravity(Gravity.CENTER_VERTICAL);
 
         memoSearch = new EditText(this);
-        memoSearch.setHint("搜索便签内容…");
-        memoSearch.setContentDescription("搜索便签");
+        memoSearch.setHint(L10n.tr("搜索便签内容…"));
+        memoSearch.setContentDescription(L10n.tr("搜索便签"));
         memoSearch.setSingleLine(true);
         memoSearch.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         memoSearch.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
@@ -769,13 +770,13 @@ public class MainActivity extends Activity {
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         memoSearchClear = new TextView(this);
-        memoSearchClear.setText("清除");
+        memoSearchClear.setText(L10n.tr("清除"));
         memoSearchClear.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         memoSearchClear.setTextColor(skin.accent);
         memoSearchClear.setTypeface(skin.face);
         memoSearchClear.setPadding(dp(8), dp(8), dp(4), dp(8));
         memoSearchClear.setClickable(true);
-        memoSearchClear.setContentDescription("清除搜索");
+        memoSearchClear.setContentDescription(L10n.tr("清除搜索"));
         memoSearchClear.setVisibility(View.GONE);
         memoSearchClear.setOnClickListener(v -> memoSearch.setText(""));
         LinearLayout.LayoutParams clearLp = new LinearLayout.LayoutParams(
@@ -838,8 +839,8 @@ public class MainActivity extends Activity {
         }
         if (drawerSubtitle != null) {
             drawerSubtitle.setText(allMemos.isEmpty()
-                    ? "不用提醒的，都放这里"
-                    : "不用提醒的，都放这里 · " + allMemos.size() + " 条");
+                    ? L10n.tr("不用提醒的，都放这里")
+                    : L10n.tr("不用提醒的，都放这里 · ") + allMemos.size() + L10n.tr(" 条"));
         }
         if (allMemos.isEmpty()) {
             LinearLayout empty = new LinearLayout(this);
@@ -854,7 +855,7 @@ public class MainActivity extends Activity {
             mark.setBackground(roundBg(skin.chipBg, 42));
             empty.addView(mark, new LinearLayout.LayoutParams(dp(84), dp(84)));
             TextView emptyTitle = new TextView(this);
-            emptyTitle.setText("还没有便签");
+            emptyTitle.setText(L10n.tr("还没有便签"));
             emptyTitle.setGravity(Gravity.CENTER);
             emptyTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
             emptyTitle.setTextColor(skin.text);
@@ -863,7 +864,7 @@ public class MainActivity extends Activity {
             etlp.topMargin = dp(16);
             empty.addView(emptyTitle, etlp);
             TextView emptySub = new TextView(this);
-            emptySub.setText("不用提醒的事，都放这里");
+            emptySub.setText(L10n.tr("不用提醒的事，都放这里"));
             emptySub.setGravity(Gravity.CENTER);
             emptySub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
             emptySub.setTextColor(skin.sub);
@@ -872,7 +873,7 @@ public class MainActivity extends Activity {
             eslp.topMargin = dp(6);
             empty.addView(emptySub, eslp);
             TextView create = new TextView(this);
-            create.setText("写第一条便签");
+            create.setText(L10n.tr("写第一条便签"));
             create.setGravity(Gravity.CENTER);
             create.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
             create.setTextColor(skin.onAccent);
@@ -900,7 +901,7 @@ public class MainActivity extends Activity {
             mark.setBackground(roundBg(skin.chipBg, 42));
             empty.addView(mark, new LinearLayout.LayoutParams(dp(84), dp(84)));
             TextView emptyTitle = new TextView(this);
-            emptyTitle.setText("没有找到相关便签");
+            emptyTitle.setText(L10n.tr("没有找到相关便签"));
             emptyTitle.setGravity(Gravity.CENTER);
             emptyTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
             emptyTitle.setTextColor(skin.text);
@@ -909,7 +910,7 @@ public class MainActivity extends Activity {
             etlp.topMargin = dp(16);
             empty.addView(emptyTitle, etlp);
             TextView emptySub = new TextView(this);
-            emptySub.setText("换个关键词，或者清空搜索");
+            emptySub.setText(L10n.tr("换个关键词，或者清空搜索"));
             emptySub.setGravity(Gravity.CENTER);
             emptySub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
             emptySub.setTextColor(skin.sub);
@@ -918,7 +919,7 @@ public class MainActivity extends Activity {
             eslp.topMargin = dp(6);
             empty.addView(emptySub, eslp);
             TextView clear = new TextView(this);
-            clear.setText("清空搜索");
+            clear.setText(L10n.tr("清空搜索"));
             clear.setGravity(Gravity.CENTER);
             clear.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
             clear.setTextColor(skin.onAccent);
@@ -946,7 +947,7 @@ public class MainActivity extends Activity {
     private View memoRow(final NoteDb.Memo m) {
         final View card = memoCard(m);
         final TextView deleteBtn = new TextView(this);
-        deleteBtn.setText("删除");
+        deleteBtn.setText(L10n.tr("删除"));
         deleteBtn.setGravity(Gravity.CENTER);
         deleteBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         deleteBtn.setTextColor(0xFFFFFFFF);
@@ -954,7 +955,7 @@ public class MainActivity extends Activity {
         deleteBtn.setBackground(roundBg(deleteColor(), 14));
         deleteBtn.setPadding(dp(8), 0, dp(8), 0);
         deleteBtn.setClickable(true);
-        deleteBtn.setContentDescription("删除便签");
+        deleteBtn.setContentDescription(L10n.tr("删除便签"));
         deleteBtn.setOnClickListener(v -> confirmDeleteMemo(m));
         final MemoSwipeRow row = new MemoSwipeRow(card, deleteBtn, dp(78));
         row.setTag(m.id);
@@ -1127,7 +1128,7 @@ public class MainActivity extends Activity {
         int newline = text.indexOf('\n');
         String title = newline >= 0 ? text.substring(0, newline).trim() : text;
         String preview = newline >= 0 ? text.substring(newline + 1).trim() : "";
-        if (title.isEmpty()) title = imageCount > 0 ? "图片便签" : "（空）";
+        if (title.isEmpty()) title = imageCount > 0 ? L10n.tr("图片便签") : L10n.tr("（空）");
 
         TextView titleView = new TextView(this);
         titleView.setText(BookLinks.styled(title, skin.accent, false));
@@ -1164,7 +1165,7 @@ public class MainActivity extends Activity {
 
         TextView dateView = new TextView(this);
         dateView.setText(memoTime(m.updatedAt)
-                + (imageCount > 0 ? " · 图 " + imageCount : ""));
+                + (imageCount > 0 ? L10n.tr(" · 图 ") + imageCount : ""));
         dateView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         dateView.setTextColor(skin.sub);
         dateView.setTypeface(skin.face);
@@ -1184,12 +1185,12 @@ public class MainActivity extends Activity {
         LocalDate d = t.toLocalDate();
         String dayLabel;
         if (d.equals(today)) {
-            dayLabel = "今天";
+            dayLabel = L10n.tr("今天");
         } else if (d.equals(today.minusDays(1))) {
-            dayLabel = "昨天";
+            dayLabel = L10n.tr("昨天");
         } else {
-            String year = d.getYear() != today.getYear() ? d.getYear() + "年" : "";
-            dayLabel = year + d.getMonthValue() + "月" + d.getDayOfMonth() + "日";
+            String year = d.getYear() != today.getYear() ? d.getYear() + L10n.tr("年") : "";
+            dayLabel = year + d.getMonthValue() + L10n.tr("月") + d.getDayOfMonth() + L10n.tr("日");
         }
         String hm = (t.getHour() < 10 ? "0" : "") + t.getHour()
                 + ":" + (t.getMinute() < 10 ? "0" : "") + t.getMinute();
@@ -1199,23 +1200,23 @@ public class MainActivity extends Activity {
     private void pasteClipboardToMemo() {
         ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         if (cm == null || !cm.hasPrimaryClip()) {
-            toast("剪贴板是空的");
+            toast(L10n.tr("剪贴板是空的"));
             return;
         }
         ClipData clip = cm.getPrimaryClip();
         if (clip == null || clip.getItemCount() == 0) {
-            toast("剪贴板是空的");
+            toast(L10n.tr("剪贴板是空的"));
             return;
         }
         CharSequence cs = clip.getItemAt(0).coerceToText(this);
         String text = cs == null ? "" : cs.toString().trim();
         if (text.isEmpty()) {
-            toast("剪贴板是空的");
+            toast(L10n.tr("剪贴板是空的"));
             return;
         }
         db.insertMemo(text);
         refreshDrawerList();
-        toast("已从剪贴板加到便签");
+        toast(L10n.tr("已从剪贴板加到便签"));
     }
 
     private static class MemoBackupImport {
@@ -1231,12 +1232,12 @@ public class MainActivity extends Activity {
     private void exportMemoBackup() {
         final List<NoteDb.Memo> memos = db.listMemos();
         if (memos.isEmpty()) {
-            toast("还没有便签可以导出");
+            toast(L10n.tr("还没有便签可以导出"));
             return;
         }
-        showConfirmSheet("导出便签备份",
-                "共 " + memos.size() + " 条。将导出为 ZIP 备份，包含文字、图片、创建和修改时间；文件是明文，请自己保管。",
-                null, "导出", "取消", false, this::startMemoBackupPicker);
+        showConfirmSheet(L10n.tr("导出便签备份"),
+                L10n.tr("共 ") + memos.size() + L10n.tr(" 条。将导出为 ZIP 备份，包含文字、图片、创建和修改时间；文件是明文，请自己保管。"),
+                null, L10n.tr("导出"), L10n.tr("取消"), false, this::startMemoBackupPicker);
     }
 
     private void startMemoBackupPicker() {
@@ -1244,11 +1245,11 @@ public class MainActivity extends Activity {
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("application/zip");
         String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmm"));
-        intent.putExtra(Intent.EXTRA_TITLE, "随手记-便签备份-" + stamp + ".zip");
+        intent.putExtra(Intent.EXTRA_TITLE, L10n.tr("随手记-便签备份-") + stamp + ".zip");
         try {
             startActivityForResult(intent, REQ_MEMO_EXPORT);
         } catch (ActivityNotFoundException e) {
-            toast("这台手机没有文件选择器");
+            toast(L10n.tr("这台手机没有文件选择器"));
         }
     }
 
@@ -1257,7 +1258,7 @@ public class MainActivity extends Activity {
         new Thread(() -> {
             try {
                 JSONObject root = new JSONObject();
-                root.put("app", "随手记");
+                root.put("app", L10n.tr("随手记"));
                 root.put("type", "memo-backup");
                 root.put("formatVersion", 2);
                 root.put("exportedAt", System.currentTimeMillis());
@@ -1281,7 +1282,7 @@ public class MainActivity extends Activity {
                 root.put("memos", arr);
                 byte[] manifest = root.toString(2).getBytes(StandardCharsets.UTF_8);
                 try (OutputStream os = getContentResolver().openOutputStream(uri, "wt")) {
-                    if (os == null) throw new IOException("无法写入文件");
+                    if (os == null) throw new IOException(L10n.tr("无法写入文件"));
                     try (ZipOutputStream zos = new ZipOutputStream(os)) {
                         zos.putNextEntry(new ZipEntry("manifest.json"));
                         zos.write(manifest);
@@ -1301,13 +1302,13 @@ public class MainActivity extends Activity {
                 }
                 runOnUiThread(() -> {
                     if (!isFinishing() && !isDestroyed()) {
-                        toast("已导出 " + memos.size() + " 条便签备份");
+                        toast(L10n.tr("已导出 ") + memos.size() + L10n.tr(" 条便签备份"));
                     }
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
                     if (!isFinishing() && !isDestroyed()) {
-                        toast("导出失败：" + shortMessage(e));
+                        toast(L10n.tr("导出失败：") + shortMessage(e));
                     }
                 });
             }
@@ -1321,7 +1322,7 @@ public class MainActivity extends Activity {
         try {
             startActivityForResult(intent, REQ_MEMO_IMPORT);
         } catch (ActivityNotFoundException e) {
-            toast("这台手机没有文件选择器");
+            toast(L10n.tr("这台手机没有文件选择器"));
         }
     }
 
@@ -1333,7 +1334,7 @@ public class MainActivity extends Activity {
                 if (backup.memos.isEmpty()) {
                     if (backup.tempDir != null) MemoImages.deleteTree(backup.tempDir);
                     runOnUiThread(() -> {
-                        if (!isFinishing() && !isDestroyed()) toast("备份里没有便签");
+                        if (!isFinishing() && !isDestroyed()) toast(L10n.tr("备份里没有便签"));
                     });
                     return;
                 }
@@ -1343,10 +1344,10 @@ public class MainActivity extends Activity {
                         if (backup.tempDir != null) MemoImages.deleteTree(backup.tempDir);
                         return;
                     }
-                    showConfirmSheet("导入便签备份",
-                            "备份共 " + backup.memos.size() + " 条，当前已有 " + current
-                                    + " 条。导入会把备份里还没有的便签加进来，不会删除现有便签；重复导入不会重复添加。",
-                            null, "导入", "取消", false, R.drawable.ic_memo,
+                    showConfirmSheet(L10n.tr("导入便签备份"),
+                            L10n.tr("备份共 ") + backup.memos.size() + L10n.tr(" 条，当前已有 ") + current
+                                    + L10n.tr(" 条。导入会把备份里还没有的便签加进来，不会删除现有便签；重复导入不会重复添加。"),
+                            null, L10n.tr("导入"), L10n.tr("取消"), false, R.drawable.ic_memo,
                             () -> performMemoImport(backup),
                             () -> {
                                 if (backup.tempDir != null) {
@@ -1357,7 +1358,7 @@ public class MainActivity extends Activity {
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
-                    if (!isFinishing() && !isDestroyed()) toast("导入失败：" + shortMessage(e));
+                    if (!isFinishing() && !isDestroyed()) toast(L10n.tr("导入失败：") + shortMessage(e));
                 });
             }
         }, "memo-import-read").start();
@@ -1365,7 +1366,7 @@ public class MainActivity extends Activity {
 
     private MemoBackupImport parseMemoBackup(Uri uri) throws Exception {
         InputStream raw = getContentResolver().openInputStream(uri);
-        if (raw == null) throw new IOException("打不开备份文件");
+        if (raw == null) throw new IOException(L10n.tr("打不开备份文件"));
         BufferedInputStream in = new BufferedInputStream(raw);
         try {
             in.mark(4);
@@ -1382,7 +1383,7 @@ public class MainActivity extends Activity {
                 int n;
                 while ((n = in.read(buf)) > 0) {
                     total += n;
-                    if (total > MAX_MEMO_BACKUP_BYTES) throw new IOException("备份文件太大");
+                    if (total > MAX_MEMO_BACKUP_BYTES) throw new IOException(L10n.tr("备份文件太大"));
                     out.write(buf, 0, n);
                 }
                 data = out.toByteArray();
@@ -1399,19 +1400,19 @@ public class MainActivity extends Activity {
     private List<NoteDb.Memo> parseJsonMemoBackup(byte[] data) throws Exception {
         JSONObject root = new JSONObject(new String(data, StandardCharsets.UTF_8));
         if (!"memo-backup".equals(root.optString("type"))) {
-            throw new IOException("这不是随手记的便签备份");
+            throw new IOException(L10n.tr("这不是随手记的便签备份"));
         }
         if (root.optInt("formatVersion", 0) > 1) {
-            throw new IOException("备份版本太新，请更新应用后再导入");
+            throw new IOException(L10n.tr("备份版本太新，请更新应用后再导入"));
         }
         JSONArray arr = root.optJSONArray("memos");
-        if (arr == null) throw new IOException("备份文件缺少便签内容");
-        if (arr.length() > 20000) throw new IOException("备份里的便签太多");
+        if (arr == null) throw new IOException(L10n.tr("备份文件缺少便签内容"));
+        if (arr.length() > 20000) throw new IOException(L10n.tr("备份里的便签太多"));
         List<NoteDb.Memo> memos = new ArrayList<>();
         for (int i = 0; i < arr.length(); i++) {
             JSONObject item = arr.optJSONObject(i);
             if (item == null) continue;
-            if (!item.has("text")) throw new IOException("备份格式不对");
+            if (!item.has("text")) throw new IOException(L10n.tr("备份格式不对"));
             NoteDb.Memo m = new NoteDb.Memo();
             m.text = item.optString("text", "");
             m.createdAt = item.optLong("createdAt", 0L);
@@ -1435,7 +1436,7 @@ public class MainActivity extends Activity {
                 while ((entry = zis.getNextEntry()) != null) {
                     entries++;
                     if (entries > MAX_MEMO_BACKUP_ENTRIES) {
-                        throw new IOException("备份里的文件太多");
+                        throw new IOException(L10n.tr("备份里的文件太多"));
                     }
                     String name = entry.getName();
                     if (entry.isDirectory()) {
@@ -1443,39 +1444,39 @@ public class MainActivity extends Activity {
                         continue;
                     }
                     if ("manifest.json".equals(name)) {
-                        if (manifestBytes != null) throw new IOException("备份里有重复清单");
-                        manifestBytes = readEntryBytes(zis, MAX_MEMO_BACKUP_BYTES, "备份清单太大");
+                        if (manifestBytes != null) throw new IOException(L10n.tr("备份里有重复清单"));
+                        manifestBytes = readEntryBytes(zis, MAX_MEMO_BACKUP_BYTES, L10n.tr("备份清单太大"));
                     } else if (name.startsWith("images/")) {
                         String base = name.substring("images/".length());
                         if (!MemoImages.isSafeName(base)) {
-                            throw new IOException("备份里的图片名不合法");
+                            throw new IOException(L10n.tr("备份里的图片名不合法"));
                         }
                         File out = new File(imagesDir, base);
-                        if (out.exists()) throw new IOException("备份里有重复图片");
+                        if (out.exists()) throw new IOException(L10n.tr("备份里有重复图片"));
                         totalImageBytes += copyEntryToFile(zis, out, MAX_MEMO_BACKUP_IMAGE_BYTES);
                         if (totalImageBytes > MAX_MEMO_BACKUP_ZIP_BYTES) {
-                            throw new IOException("备份里的图片太大");
+                            throw new IOException(L10n.tr("备份里的图片太大"));
                         }
                     }
                     zis.closeEntry();
                 }
             }
-            if (manifestBytes == null) throw new IOException("备份文件缺少清单");
+            if (manifestBytes == null) throw new IOException(L10n.tr("备份文件缺少清单"));
             JSONObject root = new JSONObject(new String(manifestBytes, StandardCharsets.UTF_8));
             if (!"memo-backup".equals(root.optString("type"))) {
-                throw new IOException("这不是随手记的便签备份");
+                throw new IOException(L10n.tr("这不是随手记的便签备份"));
             }
             if (root.optInt("formatVersion", 0) > 2) {
-                throw new IOException("备份版本太新，请更新应用后再导入");
+                throw new IOException(L10n.tr("备份版本太新，请更新应用后再导入"));
             }
             JSONArray arr = root.optJSONArray("memos");
-            if (arr == null) throw new IOException("备份文件缺少便签内容");
-            if (arr.length() > 20000) throw new IOException("备份里的便签太多");
+            if (arr == null) throw new IOException(L10n.tr("备份文件缺少便签内容"));
+            if (arr.length() > 20000) throw new IOException(L10n.tr("备份里的便签太多"));
             List<NoteDb.Memo> memos = new ArrayList<>();
             for (int i = 0; i < arr.length(); i++) {
                 JSONObject item = arr.optJSONObject(i);
                 if (item == null) continue;
-                if (!item.has("text")) throw new IOException("备份格式不对");
+                if (!item.has("text")) throw new IOException(L10n.tr("备份格式不对"));
                 NoteDb.Memo m = new NoteDb.Memo();
                 m.text = item.optString("text", "");
                 m.createdAt = item.optLong("createdAt", 0L);
@@ -1489,10 +1490,10 @@ public class MainActivity extends Activity {
                     for (MemoDoc.Block b : blocks) {
                         if (!b.isImage()) continue;
                         if (!MemoImages.isSafeName(b.file)) {
-                            throw new IOException("备份里的图片名不合法");
+                            throw new IOException(L10n.tr("备份里的图片名不合法"));
                         }
                         File img = new File(imagesDir, b.file);
-                        if (!img.exists()) throw new IOException("备份里的图片不完整");
+                        if (!img.exists()) throw new IOException(L10n.tr("备份里的图片不完整"));
                     }
                     m.blocks = blocksJson;
                     m.text = MemoDoc.plainText(MemoDoc.normalize(blocks));
@@ -1530,7 +1531,7 @@ public class MainActivity extends Activity {
             int n;
             while ((n = zis.read(buf)) > 0) {
                 total += n;
-                if (total > limit) throw new IOException("备份里的图片太大");
+                if (total > limit) throw new IOException(L10n.tr("备份里的图片太大"));
                 fos.write(buf, 0, n);
             }
         }
@@ -1562,7 +1563,7 @@ public class MainActivity extends Activity {
                         for (MemoDoc.Block b : blocks) {
                             if (!b.isImage()) continue;
                             if (!MemoImages.isSafeName(b.file)) {
-                                throw new IOException("备份里的图片名不合法");
+                                throw new IOException(L10n.tr("备份里的图片名不合法"));
                             }
                             File src = new File(imagesDir, b.file);
                             String newName = MemoImages.importBackupFile(
@@ -1581,15 +1582,15 @@ public class MainActivity extends Activity {
                     if (isFinishing() || isDestroyed()) return;
                     refreshDrawerList();
                     if (fAdded == 0) {
-                        toast("没有新便签，跳过 " + fSkipped + " 条");
+                        toast(L10n.tr("没有新便签，跳过 ") + fSkipped + L10n.tr(" 条"));
                     } else {
-                        toast("已导入 " + fAdded + " 条便签"
-                                + (fSkipped > 0 ? "，跳过 " + fSkipped + " 条" : ""));
+                        toast(L10n.tr("已导入 ") + fAdded + L10n.tr(" 条便签")
+                                + (fSkipped > 0 ? L10n.tr("，跳过 ") + fSkipped + L10n.tr(" 条") : ""));
                     }
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
-                    if (!isFinishing() && !isDestroyed()) toast("导入失败：" + shortMessage(e));
+                    if (!isFinishing() && !isDestroyed()) toast(L10n.tr("导入失败：") + shortMessage(e));
                 });
             } finally {
                 if (backup.tempDir != null) MemoImages.deleteTree(backup.tempDir);
@@ -1634,7 +1635,7 @@ public class MainActivity extends Activity {
     }
 
     private String hintText() {
-        return day.equals(LocalDate.now()) ? "随手记一句…" : "补记这一天…";
+        return day.equals(LocalDate.now()) ? L10n.tr("随手记一句…") : L10n.tr("补记这一天…");
     }
 
     private void refresh(int direction, boolean keepScroll) {
@@ -1660,7 +1661,7 @@ public class MainActivity extends Activity {
                 if (!n.done) undone++;
             }
             TextView banner = new TextView(this);
-            banner.setText("今日总结 · 记了 " + notes.size() + " 条 · 待完成 " + undone + " 条 ›");
+            banner.setText(L10n.tr("今日总结 · 记了 ") + notes.size() + L10n.tr(" 条 · 待完成 ") + undone + L10n.tr(" 条 ›"));
             banner.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
             banner.setTextColor(skin.accent);
             banner.setTypeface(skin.face);
@@ -1678,14 +1679,14 @@ public class MainActivity extends Activity {
         }
 
         if (!carry.isEmpty()) {
-            addSection("之前待完成 · " + carry.size(), true);
+            addSection(L10n.tr("之前待完成 · ") + carry.size(), true);
             int visibleCarry = carryExpanded ? carry.size() : 1;
             for (int i = 0; i < visibleCarry; i++) addRow(carry.get(i), true);
             if (carry.size() > 1) {
                 TextView toggle = new TextView(this);
                 toggle.setText(carryExpanded
-                        ? "收起 ▴"
-                        : "展开全部 " + carry.size() + " 条 ▾");
+                        ? L10n.tr("收起 ▴")
+                        : L10n.tr("展开全部 ") + carry.size() + L10n.tr(" 条 ▾"));
                 toggle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
                 toggle.setTextColor(skin.accent);
                 toggle.setTypeface(skin.face);
@@ -1708,13 +1709,13 @@ public class MainActivity extends Activity {
             addGap(14);
         }
 
-        addSection(day.equals(today) ? "今天的记录" : dateText(day) + " 的记录", false);
+        addSection(day.equals(today) ? L10n.tr("今天的记录") : dateText(day) + L10n.tr(" 的记录"), false);
         for (NoteDb.Note n : notes) addRow(n, false);
         if (notes.isEmpty()) {
             if (day.equals(today)) {
-                addEmpty("今天还什么都没记", "写一句，或者说一句，都行。");
+                addEmpty(L10n.tr("今天还什么都没记"), L10n.tr("写一句，或者说一句，都行。"));
             } else {
-                addEmpty("这一天没有记录", "");
+                addEmpty(L10n.tr("这一天没有记录"), "");
             }
         }
 
@@ -1849,7 +1850,7 @@ public class MainActivity extends Activity {
         moreBtn.setTextColor(skin.sub);
         moreBtn.setPadding(dp(8), dp(4), dp(2), dp(4));
         moreBtn.setClickable(true);
-        moreBtn.setContentDescription("更多操作");
+        moreBtn.setContentDescription(L10n.tr("更多操作"));
         moreBtn.setOnClickListener(v -> showNoteMenu(n));
         row.addView(moreBtn, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -1879,7 +1880,7 @@ public class MainActivity extends Activity {
     private String shortDate(String dayStr) {
         try {
             LocalDate d = LocalDate.parse(dayStr);
-            return d.getMonthValue() + "月" + d.getDayOfMonth() + "日";
+            return d.getMonthValue() + L10n.tr("月") + d.getDayOfMonth() + L10n.tr("日");
         } catch (Exception e) {
             return dayStr;
         }
@@ -1892,9 +1893,9 @@ public class MainActivity extends Activity {
 
     private void maybePromptExactAlarm() {
         if (ReminderScheduler.canScheduleExact(this)) return;
-        showConfirmSheet("提醒要准点，还差一步",
-                "系统还没允许随手记使用“闹钟和提醒”。开启后，写有时间的记录才能准点提醒；不开，提醒可能被系统推迟。",
-                null, "去开启", "稍后", false, R.drawable.ic_notify,
+        showConfirmSheet(L10n.tr("提醒要准点，还差一步"),
+                L10n.tr("系统还没允许随手记使用“闹钟和提醒”。开启后，写有时间的记录才能准点提醒；不开，提醒可能被系统推迟。"),
+                null, L10n.tr("去开启"), L10n.tr("稍后"), false, R.drawable.ic_notify,
                 this::openExactAlarmSettings);
     }
 
@@ -1907,7 +1908,7 @@ public class MainActivity extends Activity {
             } catch (Exception ignored) {
             }
         }
-        toast("请到系统设置 → 特殊访问权限 → 闹钟和提醒里允许随手记");
+        toast(L10n.tr("请到系统设置 → 特殊访问权限 → 闹钟和提醒里允许随手记"));
     }
 
     private String reminderText(long ms) {
@@ -1916,12 +1917,12 @@ public class MainActivity extends Activity {
         LocalDate d = t.toLocalDate();
         String dayLabel;
         if (d.equals(today)) {
-            dayLabel = "今天";
+            dayLabel = L10n.tr("今天");
         } else if (d.equals(today.plusDays(1))) {
-            dayLabel = "明天";
+            dayLabel = L10n.tr("明天");
         } else {
-            String year = d.getYear() != today.getYear() ? d.getYear() + "年" : "";
-            dayLabel = year + d.getMonthValue() + "月" + d.getDayOfMonth() + "日";
+            String year = d.getYear() != today.getYear() ? d.getYear() + L10n.tr("年") : "";
+            dayLabel = year + d.getMonthValue() + L10n.tr("月") + d.getDayOfMonth() + L10n.tr("日");
         }
         String hm = (t.getHour() < 10 ? "0" : "") + t.getHour()
                 + ":" + (t.getMinute() < 10 ? "0" : "") + t.getMinute();
@@ -1931,17 +1932,17 @@ public class MainActivity extends Activity {
     private void showRemindDialog(final NoteDb.Note n) {
         if (n.remindAt <= 0L) return;
         new AlertDialog.Builder(this, dialogTheme())
-                .setTitle("这条的提醒")
+                .setTitle(L10n.tr("这条的提醒"))
                 .setMessage(reminderText(n.remindAt)
-                        + "\n到点会弹通知；办完、删掉或点下面取消都会撤掉提醒。")
-                .setPositiveButton("取消提醒", (dialog, which) -> {
+                        + L10n.tr("\n到点会弹通知；办完、删掉或点下面取消都会撤掉提醒。"))
+                .setPositiveButton(L10n.tr("取消提醒"), (dialog, which) -> {
                     db.updateRemind(n.id, 0L);
                     n.remindAt = 0L;
                     ReminderScheduler.cancelNote(this, n.id);
                     refresh(0, true);
-                    toast("提醒已取消");
+                    toast(L10n.tr("提醒已取消"));
                 })
-                .setNegativeButton("留着", null)
+                .setNegativeButton(L10n.tr("留着"), null)
                 .show();
     }
 
@@ -1961,12 +1962,13 @@ public class MainActivity extends Activity {
             almanacFestivalsView.setText(info.festivals);
             almanacFestivalsView.setVisibility(View.VISIBLE);
         }
-        almanacLunarView.setText(info.lunar + " · " + info.yearZodiac);
+        almanacLunarView.setText(info.yearZodiac.isEmpty()
+                ? info.lunar : info.lunar + " · " + info.yearZodiac);
         SpannableStringBuilder sb = new SpannableStringBuilder();
-        appendAlmanacItems(sb, "宜", info.yi, skin.accent);
+        appendAlmanacItems(sb, L10n.tr("宜"), info.yi, skin.accent);
         if (!info.ji.isEmpty()) {
             if (sb.length() > 0) sb.append("  ");
-            appendAlmanacItems(sb, "忌", info.ji, deleteColor());
+            appendAlmanacItems(sb, L10n.tr("忌"), info.ji, deleteColor());
         }
         if (sb.length() == 0) {
             almanacYiJiView.setVisibility(View.GONE);
@@ -1995,9 +1997,9 @@ public class MainActivity extends Activity {
     }
 
     private String dateText(LocalDate d) {
-        String base = d.getMonthValue() + "月" + d.getDayOfMonth() + "日";
+        String base = d.getMonthValue() + L10n.tr("月") + d.getDayOfMonth() + L10n.tr("日");
         if (d.getYear() != LocalDate.now().getYear()) {
-            base = d.getYear() + "年" + base;
+            base = d.getYear() + L10n.tr("年") + base;
         }
         return base;
     }
@@ -2005,9 +2007,9 @@ public class MainActivity extends Activity {
     private String weekdayText(LocalDate d, LocalDate today) {
         String w = WEEKDAYS[d.getDayOfWeek().getValue() - 1];
         if (d.equals(today)) {
-            w = w + " · 今天";
+            w = w + L10n.tr(" · 今天");
         } else if (d.equals(today.minusDays(1))) {
-            w = w + " · 昨天";
+            w = w + L10n.tr(" · 昨天");
         }
         return w;
     }
@@ -2046,10 +2048,10 @@ public class MainActivity extends Activity {
             tmp.remindAt = remindAt;
             tmp.done = false;
             ReminderScheduler.scheduleNote(this, tmp);
-            toast("记下了，提醒 " + reminderText(remindAt));
+            toast(L10n.tr("记下了，提醒 ") + reminderText(remindAt));
             maybePromptExactAlarm();
         } else {
-            toast("记下了");
+            toast(L10n.tr("记下了"));
         }
     }
 
@@ -2090,7 +2092,7 @@ public class MainActivity extends Activity {
         addSheetHandle(card);
 
         TextView title = new TextView(this);
-        title.setText("随手记");
+        title.setText(L10n.tr("随手记"));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 21);
         title.setTextColor(skin.text);
         title.setTypeface(Typeface.create(skin.face, Typeface.BOLD));
@@ -2099,12 +2101,13 @@ public class MainActivity extends Activity {
         tlp.topMargin = dp(14);
         card.addView(title, tlp);
 
-        String[] labels = {"本月总结", "换个样子", "字体大小", "提醒时间", "使用说明", "关于"};
+        String[] labels = {L10n.tr("本月总结"), L10n.tr("换个样子"), L10n.tr("字体大小"), L10n.tr("提醒时间"), L10n.tr("语言 / Language"), L10n.tr("使用说明"), L10n.tr("关于")};
         Runnable[] actions = {
                 this::showMonthSummary,
                 this::chooseSkin,
                 this::chooseContentSize,
                 this::chooseReminder,
+                this::chooseLanguage,
                 () -> startActivity(new Intent(this, GuideActivity.class)),
                 this::showAbout
         };
@@ -2120,7 +2123,7 @@ public class MainActivity extends Activity {
             card.addView(row, rlp);
         }
 
-        TextView cancel = sheetPill("取消", skin.sub, skin.chipBg, v -> dialog.dismiss());
+        TextView cancel = sheetPill(L10n.tr("取消"), skin.sub, skin.chipBg, v -> dialog.dismiss());
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         clp.topMargin = dp(12);
@@ -2137,24 +2140,36 @@ public class MainActivity extends Activity {
         animateSheetCard(card);
     }
 
+    private void chooseLanguage() {
+        final String[] names = {L10n.tr("简体中文"), "English"};
+        int current = L10n.isEnglish() ? 1 : 0;
+        showChoiceSheet(L10n.tr("语言 / Language"), names, current, which -> {
+            boolean english = which == 1;
+            if (english == L10n.isEnglish()) return;
+            cancelVoskVoice();
+            L10n.setEnglish(this, english);
+            recreate();
+        });
+    }
+
     private String skinDisplayName() {
-        if (Prefs.SKIN_MINIMAL.equals(skin.id)) return "极简";
-        if (Prefs.SKIN_INK.equals(skin.id)) return "夜墨";
-        if (Prefs.SKIN_BAMBOO.equals(skin.id)) return "竹青";
-        if (Prefs.SKIN_INDIGO.equals(skin.id)) return "靛夜";
-        return "纸页";
+        if (Prefs.SKIN_MINIMAL.equals(skin.id)) return L10n.tr("极简");
+        if (Prefs.SKIN_INK.equals(skin.id)) return L10n.tr("夜墨");
+        if (Prefs.SKIN_BAMBOO.equals(skin.id)) return L10n.tr("竹青");
+        if (Prefs.SKIN_INDIGO.equals(skin.id)) return L10n.tr("靛夜");
+        return L10n.tr("纸页");
     }
 
     private void chooseSkin() {
         hideKeyboard();
         final String[] ids = {Prefs.SKIN_PAPER, Prefs.SKIN_MINIMAL, Prefs.SKIN_INK,
                 Prefs.SKIN_BAMBOO, Prefs.SKIN_INDIGO};
-        final String[] names = {"纸页", "极简", "夜墨", "竹青", "靛夜"};
+        final String[] names = {L10n.tr("纸页"), L10n.tr("极简"), L10n.tr("夜墨"), L10n.tr("竹青"), L10n.tr("靛夜")};
         int current = 0;
         for (int i = 0; i < ids.length; i++) {
             if (ids[i].equals(skin.id)) current = i;
         }
-        showChoiceSheet("换个样子", names, current, which -> {
+        showChoiceSheet(L10n.tr("换个样子"), names, current, which -> {
             Prefs.setSkin(this, ids[which]);
             recreate();
         });
@@ -2163,23 +2178,23 @@ public class MainActivity extends Activity {
     private void chooseReminder() {
         hideKeyboard();
         final String[] values = {Prefs.REMIND_2230, Prefs.REMIND_2300, Prefs.REMIND_OFF};
-        final String[] names = {"每天 22:30", "每天 23:00", "关闭提醒"};
+        final String[] names = {L10n.tr("每天 22:30"), L10n.tr("每天 23:00"), L10n.tr("关闭提醒")};
         String currentValue = Prefs.remind(this);
         int current = 0;
         for (int i = 0; i < values.length; i++) {
             if (values[i].equals(currentValue)) current = i;
         }
-        showChoiceSheet("提醒时间", names, current, which -> {
+        showChoiceSheet(L10n.tr("提醒时间"), names, current, which -> {
             Prefs.setRemind(this, values[which]);
             ReminderScheduler.schedule(this);
             if (Prefs.REMIND_OFF.equals(values[which])) {
-                toast("提醒已关闭");
+                toast(L10n.tr("提醒已关闭"));
             } else if (Build.VERSION.SDK_INT >= 33
                     && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
                     != PackageManager.PERMISSION_GRANTED) {
-                toast("已设好，但通知权限没开，提醒弹不出来");
+                toast(L10n.tr("已设好，但通知权限没开，提醒弹不出来"));
             } else {
-                toast("已设好每天的提醒");
+                toast(L10n.tr("已设好每天的提醒"));
                 maybePromptExactAlarm();
             }
         });
@@ -2189,13 +2204,13 @@ public class MainActivity extends Activity {
         hideKeyboard();
         final String[] values = {Prefs.CONTENT_SMALL, Prefs.CONTENT_NORMAL,
                 Prefs.CONTENT_LARGE, Prefs.CONTENT_XLARGE};
-        final String[] names = {"小", "标准", "大", "特大"};
+        final String[] names = {L10n.tr("小"), L10n.tr("标准"), L10n.tr("大"), L10n.tr("特大")};
         String currentValue = Prefs.contentSize(this);
         int current = 1;
         for (int i = 0; i < values.length; i++) {
             if (values[i].equals(currentValue)) current = i;
         }
-        showChoiceSheet("字体大小", names, current, which -> {
+        showChoiceSheet(L10n.tr("字体大小"), names, current, which -> {
             Prefs.setContentSize(this, values[which]);
             recreate();
         });
@@ -2216,23 +2231,23 @@ public class MainActivity extends Activity {
                 Uri.parse("mailto:xingxiws@gmail.com"));
         String versionName = appVersionName();
         intent.putExtra(Intent.EXTRA_SUBJECT,
-                "随手记" + (versionName.isEmpty() ? "" : " " + versionName) + " 问题反馈");
+                L10n.tr("随手记") + (versionName.isEmpty() ? "" : " " + versionName) + L10n.tr(" 问题反馈"));
         try {
             startActivity(intent);
         } catch (ActivityNotFoundException e) {
             ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
             boolean copied = false;
             if (cm != null) {
-                cm.setPrimaryClip(ClipData.newPlainText("问题反馈", "xingxiws@gmail.com"));
+                cm.setPrimaryClip(ClipData.newPlainText(L10n.tr("问题反馈"), "xingxiws@gmail.com"));
                 copied = true;
             }
             if (copied) {
                 Toast.makeText(this,
-                        "作者邮件地址已复制，请发送邮件反馈问题\nxingxiws@gmail.com",
+                        L10n.tr("作者邮件地址已复制，请发送邮件反馈问题\nxingxiws@gmail.com"),
                         Toast.LENGTH_LONG).show();
             } else {
                 Toast.makeText(this,
-                        "请发送邮件反馈问题：xingxiws@gmail.com",
+                        L10n.tr("请发送邮件反馈问题：xingxiws@gmail.com"),
                         Toast.LENGTH_LONG).show();
             }
         }
@@ -2250,7 +2265,7 @@ public class MainActivity extends Activity {
         titleRow.setOrientation(LinearLayout.HORIZONTAL);
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
         TextView title = new TextView(this);
-        title.setText("关于");
+        title.setText(L10n.tr("关于"));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 21);
         title.setTextColor(skin.text);
         title.setTypeface(Typeface.create(skin.face, Typeface.BOLD));
@@ -2263,8 +2278,8 @@ public class MainActivity extends Activity {
 
         TextView version = new TextView(this);
         String versionName = appVersionName();
-        version.setText("随手记" + (versionName.isEmpty() ? "" : " " + versionName)
-                + " · " + BuildInfo.STAMP + "\n作者：xingxi by DSH Go");
+        version.setText(L10n.tr("随手记") + (versionName.isEmpty() ? "" : " " + versionName)
+                + " · " + BuildInfo.STAMP + L10n.tr("\n作者：xingxi by DSH Go"));
         version.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         version.setTextColor(skin.sub);
         version.setTypeface(skin.face);
@@ -2288,7 +2303,7 @@ public class MainActivity extends Activity {
         card.addView(metaRow, mlp);
 
         TextView appearance = new TextView(this);
-        appearance.setText("当前外观：" + skinDisplayName());
+        appearance.setText(L10n.tr("当前外观：") + skinDisplayName());
         appearance.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         appearance.setTextColor(skin.sub);
         appearance.setTypeface(skin.face);
@@ -2302,10 +2317,10 @@ public class MainActivity extends Activity {
         scroll.setFillViewport(true);
         scroll.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
         TextView body = new TextView(this);
-        body.setText("版本记录：\n\n"
+        body.setText(L10n.tr("版本记录：\n\n")
                 + Changelog.TEXT
-                + "\n黄历：lunar-java（MIT，6tail）\n"
-                + "字体：霞鹜文楷 (LXGW WenKai, SIL OFL 1.1)");
+                + L10n.tr("\n黄历：lunar-java（MIT，6tail）\n")
+                + L10n.tr("字体：霞鹜文楷 (LXGW WenKai, SIL OFL 1.1)"));
         body.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         body.setTextColor(skin.text);
         body.setTypeface(skin.face);
@@ -2322,14 +2337,14 @@ public class MainActivity extends Activity {
         LinearLayout buttons = new LinearLayout(this);
         buttons.setOrientation(LinearLayout.HORIZONTAL);
         int feedbackBg = mix(skin.chipBg, skin.accent, skin.dark ? 0.26f : 0.18f);
-        TextView feedback = sheetPill("问题反馈", skin.accent, feedbackBg, v -> {
+        TextView feedback = sheetPill(L10n.tr("问题反馈"), skin.accent, feedbackBg, v -> {
             dialog.dismiss();
             emailFeedback();
         });
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         buttons.addView(feedback, blp);
-        TextView ok = sheetPill("知道了", skin.onAccent, skin.accent, v -> dialog.dismiss());
+        TextView ok = sheetPill(L10n.tr("知道了"), skin.onAccent, skin.accent, v -> dialog.dismiss());
         blp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         blp.leftMargin = dp(10);
         buttons.addView(ok, blp);
@@ -2362,7 +2377,7 @@ public class MainActivity extends Activity {
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView title = new TextView(this);
-        title.setText("改一改");
+        title.setText(L10n.tr("改一改"));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 21);
         title.setTextColor(skin.text);
         title.setTypeface(Typeface.create(skin.face, Typeface.BOLD));
@@ -2385,7 +2400,7 @@ public class MainActivity extends Activity {
         trash.setScaleType(ImageView.ScaleType.CENTER);
         deleteChip.addView(trash, new LinearLayout.LayoutParams(dp(18), dp(18)));
         TextView deleteText = new TextView(this);
-        deleteText.setText("删除");
+        deleteText.setText(L10n.tr("删除"));
         deleteText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         deleteText.setTextColor(deleteColor);
         deleteText.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -2404,7 +2419,7 @@ public class MainActivity extends Activity {
         card.addView(titleRow, trlp);
 
         TextView sub = new TextView(this);
-        sub.setText("改完保存，会重新识别提醒时间");
+        sub.setText(L10n.tr("改完保存，会重新识别提醒时间"));
         sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         sub.setTextColor(skin.sub);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
@@ -2441,15 +2456,15 @@ public class MainActivity extends Activity {
         blp.topMargin = dp(16);
         card.addView(buttons, blp);
 
-        TextView cancel = sheetPill("取消", skin.text, skin.chipBg, v -> dialog.dismiss());
+        TextView cancel = sheetPill(L10n.tr("取消"), skin.text, skin.chipBg, v -> dialog.dismiss());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         buttons.addView(cancel, lp);
 
-        TextView save = sheetPill("保存", skin.onAccent, skin.accent, v -> {
+        TextView save = sheetPill(L10n.tr("保存"), skin.onAccent, skin.accent, v -> {
             String text = edit.getText().toString().trim();
             if (text.isEmpty()) {
-                toast("不能留空");
+                toast(L10n.tr("不能留空"));
                 return;
             }
             db.updateText(n.id, text);
@@ -2515,9 +2530,9 @@ public class MainActivity extends Activity {
     private void showExitSheet() {
         String draft = input == null ? "" : input.getText().toString().trim();
         String message = draft.isEmpty()
-                ? "记录和便签都已经保存，下次打开还在。"
-                : "输入框里还有没发送的文字，退出后会丢掉；已经保存的记录和便签不会丢。";
-        showConfirmSheet("退出随手记？", message, null, "退出", "继续写",
+                ? L10n.tr("记录和便签都已经保存，下次打开还在。")
+                : L10n.tr("输入框里还有没发送的文字，退出后会丢掉；已经保存的记录和便签不会丢。");
+        showConfirmSheet(L10n.tr("退出随手记？"), message, null, L10n.tr("退出"), L10n.tr("继续写"),
                 false, R.drawable.ic_exit, this::exitApp);
     }
 
@@ -2527,8 +2542,8 @@ public class MainActivity extends Activity {
     }
 
     private void confirmDelete(final NoteDb.Note n) {
-        showConfirmSheet("删除这条？", "删掉就找不回来了。", n.text,
-                "删除", "留着", true, () -> {
+        showConfirmSheet(L10n.tr("删除这条？"), L10n.tr("删掉就找不回来了。"), n.text,
+                L10n.tr("删除"), L10n.tr("留着"), true, () -> {
                     db.delete(n.id);
                     ReminderScheduler.cancelNote(this, n.id);
                     refresh(0, true);
@@ -2545,7 +2560,7 @@ public class MainActivity extends Activity {
         addSheetHandle(card);
 
         TextView overline = new TextView(this);
-        overline.setText("这条记录");
+        overline.setText(L10n.tr("这条记录"));
         overline.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         overline.setTextColor(skin.sub);
         overline.setLetterSpacing(0.14f);
@@ -2562,7 +2577,7 @@ public class MainActivity extends Activity {
 
         int deleteColor = deleteColor();
         int deleteBg = mix(skin.chipBg, deleteColor, skin.dark ? 0.20f : 0.10f);
-        LinearLayout editRow = sheetActionRow("改一改", R.drawable.ic_edit, skin.accent,
+        LinearLayout editRow = sheetActionRow(L10n.tr("改一改"), R.drawable.ic_edit, skin.accent,
                 skin.chipBg, v -> {
                     dialog.dismiss();
                     showEditDialog(n);
@@ -2572,7 +2587,7 @@ public class MainActivity extends Activity {
         rowLp.topMargin = dp(14);
         card.addView(editRow, rowLp);
 
-        LinearLayout memoRow = sheetActionRow("移到便签", R.drawable.ic_memo, skin.accent,
+        LinearLayout memoRow = sheetActionRow(L10n.tr("移到便签"), R.drawable.ic_memo, skin.accent,
                 skin.chipBg, v -> {
                     dialog.dismiss();
                     confirmMoveToMemo(n);
@@ -2582,7 +2597,7 @@ public class MainActivity extends Activity {
         rowLp.topMargin = dp(10);
         card.addView(memoRow, rowLp);
 
-        LinearLayout deleteRow = sheetActionRow("删除", R.drawable.ic_trash, deleteColor,
+        LinearLayout deleteRow = sheetActionRow(L10n.tr("删除"), R.drawable.ic_trash, deleteColor,
                 deleteBg, v -> {
                     dialog.dismiss();
                     confirmDelete(n);
@@ -2592,7 +2607,7 @@ public class MainActivity extends Activity {
         rowLp.topMargin = dp(10);
         card.addView(deleteRow, rowLp);
 
-        TextView cancel = sheetPill("取消", skin.sub, skin.chipBg, v -> dialog.dismiss());
+        TextView cancel = sheetPill(L10n.tr("取消"), skin.sub, skin.chipBg, v -> dialog.dismiss());
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         clp.topMargin = dp(12);
@@ -2610,8 +2625,8 @@ public class MainActivity extends Activity {
     }
 
     private void confirmMoveToMemo(final NoteDb.Note n) {
-        showConfirmSheet("移到便签？", "会从日期页移除，放进便签抽屉；提醒也会取消。", n.text,
-                "移过去", "算了", false, () -> moveToMemo(n));
+        showConfirmSheet(L10n.tr("移到便签？"), L10n.tr("会从日期页移除，放进便签抽屉；提醒也会取消。"), n.text,
+                L10n.tr("移过去"), L10n.tr("算了"), false, () -> moveToMemo(n));
     }
 
     private boolean memoSearchActive() {
@@ -2620,7 +2635,7 @@ public class MainActivity extends Activity {
 
     private void startMemoDrag(final View card, final NoteDb.Memo m) {
         if (memoSearchActive()) {
-            toast("清空搜索后可以拖动排序");
+            toast(L10n.tr("清空搜索后可以拖动排序"));
             return;
         }
         draggingMemoId = m.id;
@@ -2633,7 +2648,7 @@ public class MainActivity extends Activity {
         boolean started = card.startDragAndDrop(data, shadow, null, 0);
         if (!started) {
             draggingMemoId = -1L;
-            toast("拖动失败，请再试一次");
+            toast(L10n.tr("拖动失败，请再试一次"));
             return;
         }
         card.setAlpha(0.35f);
@@ -2725,8 +2740,8 @@ public class MainActivity extends Activity {
     }
 
     private void confirmDeleteMemo(final NoteDb.Memo m) {
-        showConfirmSheet("删除这条便签？", "删掉就找不回来了。", m.text,
-                "删除", "留着", true, () -> {
+        showConfirmSheet(L10n.tr("删除这条便签？"), L10n.tr("删掉就找不回来了。"), m.text,
+                L10n.tr("删除"), L10n.tr("留着"), true, () -> {
                     MemoImages.deleteBlocks(this,
                             MemoDoc.parse(m.blocks, m.text));
                     db.deleteMemo(m.id);
@@ -3007,7 +3022,7 @@ public class MainActivity extends Activity {
             card.addView(row, rlp);
         }
 
-        TextView cancel = sheetPill("取消", skin.sub, skin.chipBg, v -> dialog.dismiss());
+        TextView cancel = sheetPill(L10n.tr("取消"), skin.sub, skin.chipBg, v -> dialog.dismiss());
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         clp.topMargin = dp(12);
@@ -3076,7 +3091,7 @@ public class MainActivity extends Activity {
         refresh(0, true);
         ReminderScheduler.schedule(this);
         refreshDrawerList();
-        toast("已移到便签");
+        toast(L10n.tr("已移到便签"));
     }
 
     private void showDatePicker() {
@@ -3115,11 +3130,11 @@ public class MainActivity extends Activity {
             if (granted) {
                 startVoskVoice();
             } else {
-                toast("没有麦克风权限，只能用文字记");
+                toast(L10n.tr("没有麦克风权限，只能用文字记"));
             }
         } else if (requestCode == REQ_NOTIF) {
             if (!granted) {
-                toast("没开通知权限，晚上的提醒不会弹出来");
+                toast(L10n.tr("没开通知权限，晚上的提醒不会弹出来"));
             } else {
                 ReminderScheduler.schedule(this);
             }
@@ -3140,23 +3155,24 @@ public class MainActivity extends Activity {
             micBtn.setImageResource(R.drawable.ic_stop);
             micBtn.setColorFilter(0xFFFFFFFF);
             micBtn.setBackground(micButtonBg(0xFFB23A2E, mix(0xFFB23A2E, 0xFF000000, 0.16f)));
-            micBtn.setContentDescription("停止语音识别");
+            micBtn.setContentDescription(L10n.tr("停止语音识别"));
         } else {
             micBtn.setImageResource(R.drawable.ic_mic);
             micBtn.setColorFilter(skin.onAccent);
             micBtn.setBackground(micButtonBg(skin.accent,
                     mix(skin.accent, 0xFF000000, 0.16f)));
-            micBtn.setContentDescription("开始语音识别");
+            micBtn.setContentDescription(L10n.tr("开始语音识别"));
         }
     }
 
     private void toggleVoice() {
+        if (L10n.isEnglish()) return;
         if (voskListening) {
             stopVosk();
             return;
         }
         if (voskPreparing) {
-            toast("语音还在准备中，稍等…");
+            toast(L10n.tr("语音还在准备中，稍等…"));
             return;
         }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
@@ -3167,6 +3183,7 @@ public class MainActivity extends Activity {
     }
 
     private void startVoskVoice() {
+        if (L10n.isEnglish()) return;
         if (voskPreparing || voskListening) return;
         hideKeyboard();
         input.requestFocus();
@@ -3175,7 +3192,7 @@ public class MainActivity extends Activity {
         voicePartial = "";
         voskPreparing = true;
         final int request = ++voiceRequestId;
-        toast("正在准备语音…");
+        toast(L10n.tr("正在准备语音…"));
         new Thread(() -> {
             try {
                 OnlineRecognizer loaded = SherpaModelStore.get(getApplicationContext());
@@ -3190,7 +3207,7 @@ public class MainActivity extends Activity {
                     voskPreparing = false;
                     if (request != voiceRequestId) return;
                     setMicState(false);
-                    toast("语音准备失败：" + shortMessage(t));
+                    toast(L10n.tr("语音准备失败：") + shortMessage(t));
                 });
             }
         }, "vosk-model").start();
@@ -3218,7 +3235,7 @@ public class MainActivity extends Activity {
             activeVoiceSession = session;
             voskListening = true;
             setMicState(true);
-            toast("正在听，说完再点一下");
+            toast(L10n.tr("正在听，说完再点一下"));
             boolean started = speechService.startListening(new SherpaSpeechService.RecognitionListener() {
                 @Override
                 public void onPartialResult(String hypothesis) {
@@ -3255,7 +3272,7 @@ public class MainActivity extends Activity {
                     activeVoiceSession = -1L;
                     voskListening = false;
                     setMicState(false);
-                    toast(voiceCommitted.isEmpty() ? "没听清，再说一次" : "已转成文字，点 ↑ 保存");
+                    toast(voiceCommitted.isEmpty() ? L10n.tr("没听清，再说一次") : L10n.tr("已转成文字，点 ↑ 保存"));
                 }
 
                 @Override
@@ -3264,7 +3281,7 @@ public class MainActivity extends Activity {
                     activeVoiceSession = -1L;
                     voskListening = false;
                     setMicState(false);
-                    toast("语音识别出错：" + shortMessage(e));
+                    toast(L10n.tr("语音识别出错：") + shortMessage(e));
                 }
 
                 @Override
@@ -3276,13 +3293,13 @@ public class MainActivity extends Activity {
                 activeVoiceSession = -1L;
                 voskListening = false;
                 setMicState(false);
-                toast("语音启动失败，请再点一下");
+                toast(L10n.tr("语音启动失败，请再点一下"));
             }
         } catch (Throwable t) {
             activeVoiceSession = -1L;
             voskListening = false;
             setMicState(false);
-            toast("语音启动失败：" + shortMessage(t));
+            toast(L10n.tr("语音启动失败：") + shortMessage(t));
         }
     }
 
@@ -3397,7 +3414,7 @@ public class MainActivity extends Activity {
         if (marker.exists()) return top;
         File found = findModelDir(base);
         if (found != null) return found;
-        throw new IOException("模型文件不完整");
+        throw new IOException(L10n.tr("模型文件不完整"));
     }
 
     private File findModelDir(File base) {
@@ -3454,7 +3471,7 @@ public class MainActivity extends Activity {
             }
             recognizer.setRecognitionListener(new VoiceListener());
         }
-        setInputHint("正在听…");
+        setInputHint(L10n.tr("正在听…"));
         listening = true;
         setMicState(true);
 
@@ -3471,7 +3488,7 @@ public class MainActivity extends Activity {
             listening = false;
             setMicState(false);
             setInputHint(hintText());
-            toast("语音识别启动失败，可以改用文字");
+            toast(L10n.tr("语音识别启动失败，可以改用文字"));
         }
     }
 
@@ -3510,20 +3527,20 @@ public class MainActivity extends Activity {
     private String voiceError(int error) {
         switch (error) {
             case SpeechRecognizer.ERROR_NO_MATCH:
-                return "没听清，再说一次";
+                return L10n.tr("没听清，再说一次");
             case SpeechRecognizer.ERROR_SPEECH_TIMEOUT:
-                return "没等到声音，再说一次";
+                return L10n.tr("没等到声音，再说一次");
             case SpeechRecognizer.ERROR_NETWORK:
             case SpeechRecognizer.ERROR_NETWORK_TIMEOUT:
-                return "语音识别要联网，网络不通";
+                return L10n.tr("语音识别要联网，网络不通");
             case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:
-                return "没有麦克风权限";
+                return L10n.tr("没有麦克风权限");
             case SpeechRecognizer.ERROR_RECOGNIZER_BUSY:
-                return "语音识别正忙，稍后再试";
+                return L10n.tr("语音识别正忙，稍后再试");
             case SpeechRecognizer.ERROR_AUDIO:
-                return "录音出错了";
+                return L10n.tr("录音出错了");
             default:
-                return "语音识别出错，可以再用文字记";
+                return L10n.tr("语音识别出错，可以再用文字记");
         }
     }
 
@@ -3532,11 +3549,11 @@ public class MainActivity extends Activity {
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "zh-CN");
-        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "说一句，记下来");
+        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, L10n.tr("说一句，记下来"));
         try {
             startActivityForResult(intent, REQ_VOICE_UI);
         } catch (ActivityNotFoundException e) {
-            toast("这台手机没有装语音识别服务，只能用文字记");
+            toast(L10n.tr("这台手机没有装语音识别服务，只能用文字记"));
         }
     }
 

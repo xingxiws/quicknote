@@ -29,7 +29,7 @@ public class ReminderReceiver extends BroadcastReceiver {
 
         if (!Prefs.REMIND_OFF.equals(Prefs.remind(context))) {
             if (notes.isEmpty()) {
-                notify(context, 1, "今天还没记", "睡前写一句，或者直接说出来。", false);
+                notify(context, 1, L10n.tr("今天还没记"), L10n.tr("睡前写一句，或者直接说出来。"), false);
             } else {
                 long latest = 0;
                 int undone = 0;
@@ -38,9 +38,9 @@ public class ReminderReceiver extends BroadcastReceiver {
                     if (!n.done) undone++;
                 }
                 if (!Prefs.summarySeen(context, today, latest)) {
-                    String text = "记了 " + notes.size() + " 条，"
-                            + (undone > 0 ? "待完成 " + undone + " 条，点开看看。" : "都办完了，点开看看。");
-                    notify(context, 2, "今日总结", text, true);
+                    String text = L10n.tr("记了 ") + notes.size() + L10n.tr(" 条，")
+                            + (undone > 0 ? L10n.tr("待完成 ") + undone + L10n.tr(" 条，点开看看。") : L10n.tr("都办完了，点开看看。"));
+                    notify(context, 2, L10n.tr("今日总结"), text, true);
                 }
             }
         }
@@ -57,8 +57,8 @@ public class ReminderReceiver extends BroadcastReceiver {
         NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
 
-        NotificationChannel channel = new NotificationChannel(CHANNEL, "每日提醒", NotificationManager.IMPORTANCE_DEFAULT);
-        channel.setDescription("晚上提醒记一笔、看总结");
+        NotificationChannel channel = new NotificationChannel(CHANNEL, L10n.tr("每日提醒"), NotificationManager.IMPORTANCE_DEFAULT);
+        channel.setDescription(L10n.tr("晚上提醒记一笔、看总结"));
         nm.createNotificationChannel(channel);
 
         Intent open = new Intent(context, MainActivity.class);

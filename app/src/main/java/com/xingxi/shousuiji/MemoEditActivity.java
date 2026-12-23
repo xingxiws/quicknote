@@ -182,11 +182,11 @@ public class MemoEditActivity extends Activity {
         back.setBackground(roundBg(skin.chipBg, 21));
         back.setClickable(true);
         back.setOnClickListener(v -> saveAndFinish());
-        back.setContentDescription("返回并保存");
+        back.setContentDescription(L10n.tr("返回并保存"));
         top.addView(back, new LinearLayout.LayoutParams(dp(42), dp(42)));
 
         TextView label = new TextView(this);
-        label.setText("便签");
+        label.setText(L10n.tr("便签"));
         label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         label.setTextColor(skin.sub);
         label.setTypeface(skin.face);
@@ -196,7 +196,7 @@ public class MemoEditActivity extends Activity {
         top.addView(label, llp);
 
         deleteBtn = new TextView(this);
-        deleteBtn.setText("删除");
+        deleteBtn.setText(L10n.tr("删除"));
         deleteBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         deleteBtn.setTextColor(skin.sub);
         deleteBtn.setPadding(dp(10), dp(8), dp(10), dp(8));
@@ -205,7 +205,7 @@ public class MemoEditActivity extends Activity {
         top.addView(deleteBtn);
 
         actionBtn = new TextView(this);
-        actionBtn.setText("完成");
+        actionBtn.setText(L10n.tr("完成"));
         actionBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         actionBtn.setTextColor(skin.accent);
         actionBtn.setTypeface(Typeface.DEFAULT_BOLD);
@@ -220,33 +220,33 @@ public class MemoEditActivity extends Activity {
         metaRow.setGravity(Gravity.CENTER_VERTICAL);
         metaRow.setPadding(dp(24), 0, dp(18), dp(2));
         hintView = new TextView(this);
-        hintView.setText("自动保存");
+        hintView.setText(L10n.tr("自动保存"));
         hintView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         hintView.setTextColor(skin.sub);
         metaRow.addView(hintView, new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         cameraBtn = new TextView(this);
-        cameraBtn.setText("拍照");
+        cameraBtn.setText(L10n.tr("拍照"));
         cameraBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         cameraBtn.setTextColor(skin.accent);
         cameraBtn.setTypeface(skin.face);
         cameraBtn.setPadding(dp(8), dp(6), dp(8), dp(6));
         cameraBtn.setClickable(true);
         cameraBtn.setFocusable(false);
-        cameraBtn.setContentDescription("拍照插入图片");
+        cameraBtn.setContentDescription(L10n.tr("拍照插入图片"));
         cameraBtn.setOnClickListener(v -> takePhoto());
         metaRow.addView(cameraBtn);
 
         addImageBtn = new TextView(this);
-        addImageBtn.setText("插图");
+        addImageBtn.setText(L10n.tr("插图"));
         addImageBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         addImageBtn.setTextColor(skin.accent);
         addImageBtn.setTypeface(skin.face);
         addImageBtn.setPadding(dp(8), dp(6), dp(8), dp(6));
         addImageBtn.setClickable(true);
         addImageBtn.setFocusable(false);
-        addImageBtn.setContentDescription("在光标处插入图片");
+        addImageBtn.setContentDescription(L10n.tr("在光标处插入图片"));
         addImageBtn.setOnClickListener(v -> pickImage());
         metaRow.addView(addImageBtn);
 
@@ -301,7 +301,7 @@ public class MemoEditActivity extends Activity {
         voiceBar.addView(voiceBtn, new LinearLayout.LayoutParams(dp(64), dp(64)));
 
         voiceLabel = new TextView(this);
-        voiceLabel.setText("语音输入");
+        voiceLabel.setText(L10n.tr("语音输入"));
         voiceLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         voiceLabel.setTextColor(skin.accent);
         voiceLabel.setTypeface(skin.face);
@@ -319,7 +319,7 @@ public class MemoEditActivity extends Activity {
     }
 
     private void applyEditingState() {
-        actionBtn.setText(editing ? "完成" : "编辑");
+        actionBtn.setText(editing ? L10n.tr("完成") : L10n.tr("编辑"));
         actionBtn.setOnClickListener(v -> {
             if (editing) saveAndFinish();
             else startEditing();
@@ -327,9 +327,11 @@ public class MemoEditActivity extends Activity {
         deleteBtn.setVisibility(editing && memoId > 0L ? View.VISIBLE : View.GONE);
         addImageBtn.setVisibility(editing ? View.VISIBLE : View.GONE);
         cameraBtn.setVisibility(editing ? View.VISIBLE : View.GONE);
-        if (voiceBar != null) voiceBar.setVisibility(editing ? View.VISIBLE : View.GONE);
+        if (voiceBar != null) {
+            voiceBar.setVisibility(editing && !L10n.isEnglish() ? View.VISIBLE : View.GONE);
+        }
         setMemoVoiceState(false);
-        hintView.setText(editing ? "自动保存" : "只读");
+        hintView.setText(editing ? L10n.tr("自动保存") : L10n.tr("只读"));
         if (editing) {
             renderEditBlocks();
             readView.setVisibility(View.GONE);
@@ -389,7 +391,7 @@ public class MemoEditActivity extends Activity {
                 if (block.text != null && !block.text.isEmpty()) {
                     edit.setText(block.text);
                 } else {
-                    setEditHint(edit, "写点什么…");
+                    setEditHint(edit, L10n.tr("写点什么…"));
                 }
                 BookLinks.styleEditable(edit.getText(), linkColor);
                 edit.addTextChangedListener(new TextWatcher() {
@@ -427,14 +429,14 @@ public class MemoEditActivity extends Activity {
             image.setAdjustViewBounds(true);
             image.setScaleType(ImageView.ScaleType.FIT_CENTER);
             image.setBackground(roundBg(skin.chipBg, 14));
-            image.setContentDescription("便签图片");
+            image.setContentDescription(L10n.tr("便签图片"));
             image.setImageBitmap(bitmap);
             image.setOnClickListener(v -> showImageViewer(block.file));
             holder.addView(image, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         } else {
             TextView missing = new TextView(this);
-            missing.setText("图片不见了");
+            missing.setText(L10n.tr("图片不见了"));
             missing.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             missing.setTextColor(skin.sub);
             missing.setGravity(Gravity.CENTER);
@@ -445,14 +447,14 @@ public class MemoEditActivity extends Activity {
         }
 
         TextView del = new TextView(this);
-        del.setText("删图");
+        del.setText(L10n.tr("删图"));
         del.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         del.setTextColor(Color.WHITE);
         del.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         del.setPadding(dp(8), dp(4), dp(8), dp(4));
         del.setBackground(roundBg(0xAA000000, 12));
         del.setClickable(true);
-        del.setContentDescription("删除图片");
+        del.setContentDescription(L10n.tr("删除图片"));
         del.setOnClickListener(v -> deleteImageBlock(block));
         FrameLayout.LayoutParams dlp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -464,14 +466,14 @@ public class MemoEditActivity extends Activity {
         del.setElevation(dp(4));
 
         TextView edit = new TextView(this);
-        edit.setText("编辑");
+        edit.setText(L10n.tr("编辑"));
         edit.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         edit.setTextColor(Color.WHITE);
         edit.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         edit.setPadding(dp(8), dp(4), dp(8), dp(4));
         edit.setBackground(roundBg(0xAA000000, 12));
         edit.setClickable(true);
-        edit.setContentDescription("编辑图片");
+        edit.setContentDescription(L10n.tr("编辑图片"));
         edit.setOnClickListener(v -> openImageEditor(block));
         FrameLayout.LayoutParams elp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -482,14 +484,14 @@ public class MemoEditActivity extends Activity {
         edit.setElevation(dp(4));
 
         TextView drag = new TextView(this);
-        drag.setText("拖动");
+        drag.setText(L10n.tr("拖动"));
         drag.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         drag.setTextColor(Color.WHITE);
         drag.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         drag.setPadding(dp(8), dp(4), dp(8), dp(4));
         drag.setBackground(roundBg(0xAA000000, 12));
         drag.setClickable(true);
-        drag.setContentDescription("按住拖动排序");
+        drag.setContentDescription(L10n.tr("按住拖动排序"));
         FrameLayout.LayoutParams glp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.TOP | Gravity.START);
@@ -608,13 +610,13 @@ public class MemoEditActivity extends Activity {
             image.setAdjustViewBounds(true);
             image.setScaleType(ImageView.ScaleType.FIT_CENTER);
             image.setBackground(roundBg(skin.chipBg, 14));
-            image.setContentDescription("便签图片");
+            image.setContentDescription(L10n.tr("便签图片"));
             image.setImageBitmap(bitmap);
             image.setOnClickListener(v -> showImageViewer(block.file));
             return image;
         }
         TextView missing = new TextView(this);
-        missing.setText("图片不见了");
+        missing.setText(L10n.tr("图片不见了"));
         missing.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         missing.setTextColor(skin.sub);
         missing.setGravity(Gravity.CENTER);
@@ -677,7 +679,7 @@ public class MemoEditActivity extends Activity {
         try {
             startActivityForResult(intent, REQ_IMAGE);
         } catch (ActivityNotFoundException e) {
-            toast("这台手机没有图片选择器");
+            toast(L10n.tr("这台手机没有图片选择器"));
         }
     }
 
@@ -712,7 +714,7 @@ public class MemoEditActivity extends Activity {
         try {
             file = MemoImages.newCameraFile(this);
         } catch (Exception e) {
-            toast("无法准备拍照");
+            toast(L10n.tr("无法准备拍照"));
             return;
         }
         pendingCameraFile = file;
@@ -721,7 +723,7 @@ public class MemoEditActivity extends Activity {
         intent.putExtra(MediaStore.EXTRA_OUTPUT, uri);
         intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                 | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        intent.setClipData(ClipData.newRawUri("拍照", uri));
+        intent.setClipData(ClipData.newRawUri(L10n.tr("拍照"), uri));
         for (ResolveInfo info : getPackageManager().queryIntentActivities(
                 intent, PackageManager.MATCH_DEFAULT_ONLY)) {
             if (info.activityInfo != null) {
@@ -736,7 +738,7 @@ public class MemoEditActivity extends Activity {
         } catch (ActivityNotFoundException e) {
             file.delete();
             pendingCameraFile = null;
-            toast("这台手机没有相机应用");
+            toast(L10n.tr("这台手机没有相机应用"));
         }
     }
 
@@ -768,7 +770,7 @@ public class MemoEditActivity extends Activity {
                     if (old != null && !old.equals(newFile)) {
                         MemoImages.delete(this, old);
                     }
-                    toast("图片已更新");
+                    toast(L10n.tr("图片已更新"));
                 }
             }
             return;
@@ -777,12 +779,12 @@ public class MemoEditActivity extends Activity {
             final File file = pendingCameraFile;
             pendingCameraFile = null;
             if (file == null) {
-                if (resultCode == RESULT_OK) toast("拍照没有返回图片");
+                if (resultCode == RESULT_OK) toast(L10n.tr("拍照没有返回图片"));
                 return;
             }
             if (!file.exists() || file.length() <= 0) {
                 file.delete();
-                if (resultCode == RESULT_OK) toast("拍照没有返回图片");
+                if (resultCode == RESULT_OK) toast(L10n.tr("拍照没有返回图片"));
                 return;
             }
             new Thread(() -> {
@@ -796,7 +798,7 @@ public class MemoEditActivity extends Activity {
                 } catch (Exception e) {
                     runOnUiThread(() -> {
                         if (!isFinishing() && !isDestroyed()) {
-                            toast("拍照图片处理失败");
+                            toast(L10n.tr("拍照图片处理失败"));
                         }
                     });
                 } finally {
@@ -818,7 +820,7 @@ public class MemoEditActivity extends Activity {
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
-                    if (!isFinishing() && !isDestroyed()) toast("图片添加失败");
+                    if (!isFinishing() && !isDestroyed()) toast(L10n.tr("图片添加失败"));
                 });
             }
         }, "memo-image-import").start();
@@ -922,7 +924,7 @@ public class MemoEditActivity extends Activity {
     private void showImageViewer(String fileName) {
         Bitmap bitmap = MemoImages.load(this, fileName, 2400);
         if (bitmap == null) {
-            toast("图片不见了");
+            toast(L10n.tr("图片不见了"));
             return;
         }
         final Dialog dialog = new Dialog(this, android.R.style.Theme_Translucent_NoTitleBar);
@@ -935,7 +937,7 @@ public class MemoEditActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         root.setOnClickListener(v -> dialog.dismiss());
         TextView hint = new TextView(this);
-        hint.setText("双指缩放 · 点一下返回");
+        hint.setText(L10n.tr("双指缩放 · 点一下返回"));
         hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         hint.setTextColor(0x99FFFFFF);
         hint.setGravity(Gravity.CENTER);
@@ -969,7 +971,7 @@ public class MemoEditActivity extends Activity {
             startActivityForResult(intent, REQ_EDIT_IMAGE);
         } catch (ActivityNotFoundException e) {
             pendingEditBlock = null;
-            toast("图片编辑页打不开");
+            toast(L10n.tr("图片编辑页打不开"));
         }
     }
 
@@ -982,7 +984,7 @@ public class MemoEditActivity extends Activity {
         if (granted) {
             startMemoVoice();
         } else {
-            toast("没有麦克风权限，不能语音输入");
+            toast(L10n.tr("没有麦克风权限，不能语音输入"));
         }
     }
 
@@ -992,18 +994,18 @@ public class MemoEditActivity extends Activity {
             voiceBtn.setImageResource(R.drawable.ic_stop);
             voiceBtn.setColorFilter(0xFFFFFFFF);
             voiceBtn.setBackground(micButtonBg(0xFFB23A2E, mix(0xFFB23A2E, 0xFF000000, 0.16f), 18));
-            voiceBtn.setContentDescription("停止语音输入");
+            voiceBtn.setContentDescription(L10n.tr("停止语音输入"));
             if (voiceLabel != null) {
-                voiceLabel.setText("正在听，点方块结束");
+                voiceLabel.setText(L10n.tr("正在听，点方块结束"));
                 voiceLabel.setTextColor(deleteColor());
             }
         } else {
             voiceBtn.setImageResource(R.drawable.ic_mic);
             voiceBtn.setColorFilter(skin.onAccent);
             voiceBtn.setBackground(micButtonBg(skin.accent, mix(skin.accent, 0xFF000000, 0.16f), 32));
-            voiceBtn.setContentDescription("语音输入到光标处");
+            voiceBtn.setContentDescription(L10n.tr("语音输入到光标处"));
             if (voiceLabel != null) {
-                voiceLabel.setText("语音输入");
+                voiceLabel.setText(L10n.tr("语音输入"));
                 voiceLabel.setTextColor(skin.accent);
             }
         }
@@ -1018,12 +1020,13 @@ public class MemoEditActivity extends Activity {
     }
 
     private void toggleMemoVoice() {
+        if (L10n.isEnglish()) return;
         if (memoVoskListening) {
             stopMemoVoice();
             return;
         }
         if (memoVoskPreparing) {
-            toast("语音还在准备中，稍等…");
+            toast(L10n.tr("语音还在准备中，稍等…"));
             return;
         }
         if (!editing) return;
@@ -1051,10 +1054,11 @@ public class MemoEditActivity extends Activity {
     }
 
     private void startMemoVoice() {
+        if (L10n.isEnglish()) return;
         if (memoVoskPreparing || memoVoskListening) return;
         EditText target = memoVoiceTargetEditor();
         if (target == null) {
-            toast("先点一下要输入文字的位置");
+            toast(L10n.tr("先点一下要输入文字的位置"));
             return;
         }
         target.requestFocus();
@@ -1087,7 +1091,7 @@ public class MemoEditActivity extends Activity {
         focusedInput = target;
         memoVoskPreparing = true;
         final int request = ++memoVoiceRequestId;
-        toast("正在准备语音…");
+        toast(L10n.tr("正在准备语音…"));
         new Thread(() -> {
             try {
                 final OnlineRecognizer loaded = SherpaModelStore.get(getApplicationContext());
@@ -1102,7 +1106,7 @@ public class MemoEditActivity extends Activity {
                     memoVoskPreparing = false;
                     if (request != memoVoiceRequestId) return;
                     setMemoVoiceState(false);
-                    toast("语音准备失败：" + shortMessage(t));
+                    toast(L10n.tr("语音准备失败：") + shortMessage(t));
                 });
             }
         }, "memo-vosk-model").start();
@@ -1129,7 +1133,7 @@ public class MemoEditActivity extends Activity {
             memoVoiceSession = session;
             memoVoskListening = true;
             setMemoVoiceState(true);
-            toast("正在听，说完再点一下");
+            toast(L10n.tr("正在听，说完再点一下"));
             boolean started = memoSpeechService.startListening(new SherpaSpeechService.RecognitionListener() {
                 @Override
                 public void onPartialResult(String hypothesis) {
@@ -1168,7 +1172,7 @@ public class MemoEditActivity extends Activity {
                     memoVoskListening = false;
                     setMemoVoiceState(false);
                     saveIfNeeded();
-                    toast(hadText ? "已转成文字，可以继续编辑" : "没听清，再说一次");
+                    toast(hadText ? L10n.tr("已转成文字，可以继续编辑") : L10n.tr("没听清，再说一次"));
                 }
 
                 @Override
@@ -1177,7 +1181,7 @@ public class MemoEditActivity extends Activity {
                     memoVoiceSession = -1L;
                     memoVoskListening = false;
                     setMemoVoiceState(false);
-                    toast("语音识别出错：" + shortMessage(e));
+                    toast(L10n.tr("语音识别出错：") + shortMessage(e));
                 }
 
                 @Override
@@ -1189,13 +1193,13 @@ public class MemoEditActivity extends Activity {
                 memoVoiceSession = -1L;
                 memoVoskListening = false;
                 setMemoVoiceState(false);
-                toast("语音启动失败，请再点一下");
+                toast(L10n.tr("语音启动失败，请再点一下"));
             }
         } catch (Throwable t) {
             memoVoiceSession = -1L;
             memoVoskListening = false;
             setMemoVoiceState(false);
-            toast("语音启动失败：" + shortMessage(t));
+            toast(L10n.tr("语音启动失败：") + shortMessage(t));
         }
     }
 
@@ -1375,7 +1379,7 @@ public class MemoEditActivity extends Activity {
         card.addView(badge, blp);
 
         TextView title = new TextView(this);
-        title.setText("删除这条便签？");
+        title.setText(L10n.tr("删除这条便签？"));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
         title.setTextColor(skin.text);
         title.setTypeface(Typeface.create(skin.face, Typeface.BOLD));
@@ -1386,7 +1390,7 @@ public class MemoEditActivity extends Activity {
         card.addView(title, tlp);
 
         TextView message = new TextView(this);
-        message.setText("删掉就找不回来了。");
+        message.setText(L10n.tr("删掉就找不回来了。"));
         message.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         message.setTextColor(skin.sub);
         message.setGravity(Gravity.CENTER);
@@ -1397,11 +1401,11 @@ public class MemoEditActivity extends Activity {
 
         LinearLayout buttons = new LinearLayout(this);
         buttons.setOrientation(LinearLayout.HORIZONTAL);
-        TextView noBtn = sheetPill("留着", skin.text, skin.chipBg, v -> dialog.dismiss());
+        TextView noBtn = sheetPill(L10n.tr("留着"), skin.text, skin.chipBg, v -> dialog.dismiss());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         buttons.addView(noBtn, lp);
-        TextView yesBtn = sheetPill("删除", Color.WHITE, deleteColor, v -> {
+        TextView yesBtn = sheetPill(L10n.tr("删除"), Color.WHITE, deleteColor, v -> {
             dialog.dismiss();
             deleteMemoNow();
         });

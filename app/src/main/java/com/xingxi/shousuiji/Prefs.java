@@ -3,11 +3,14 @@ package com.xingxi.shousuiji;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.util.Locale;
+
 public final class Prefs {
     private static final String FILE = "shousui";
     private static final String KEY_SKIN = "skin";
     private static final String KEY_REMIND = "remind";
     private static final String KEY_CONTENT_SIZE = "content_size";
+    private static final String KEY_UI_LANGUAGE = "ui_language";
     private static final String KEY_NOTIF_ASKED = "notif_asked";
     private static final String KEY_SEEN_DAY = "seen_day";
     private static final String KEY_SEEN_TS = "seen_last_ts";
@@ -52,6 +55,17 @@ public final class Prefs {
 
     public static String contentSize(Context c) {
         return sp(c).getString(KEY_CONTENT_SIZE, CONTENT_NORMAL);
+    }
+
+    public static String uiLanguage(Context c) {
+        String value = sp(c).getString(KEY_UI_LANGUAGE, null);
+        if ("zh".equals(value) || "en".equals(value)) return value;
+        String system = Locale.getDefault().getLanguage();
+        return system != null && system.toLowerCase(Locale.ROOT).startsWith("zh") ? "zh" : "en";
+    }
+
+    public static void setUiLanguage(Context c, String value) {
+        sp(c).edit().putString(KEY_UI_LANGUAGE, value).apply();
     }
 
     public static void setContentSize(Context c, String value) {

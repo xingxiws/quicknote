@@ -70,7 +70,7 @@ public class MemoCameraProvider extends ContentProvider {
     @Override
     public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
         File file = fileFor(uri);
-        if (file == null) throw new FileNotFoundException("照片临时文件不存在");
+        if (file == null) throw new FileNotFoundException(L10n.tr("照片临时文件不存在"));
         File parent = file.getParentFile();
         if (parent != null && !parent.exists()) parent.mkdirs();
         int flags;

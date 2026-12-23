@@ -51,7 +51,7 @@ final class SherpaModelStore {
                 && tokens.isFile() && tokens.length() == TOKENS_BYTES;
         if (!ok) {
             if (!dir.isDirectory() && !dir.mkdirs()) {
-                throw new IOException("无法创建语音模型目录");
+                throw new IOException(L10n.tr("无法创建语音模型目录"));
             }
             copyAsset(context, MODEL_ASSET, model);
             copyAsset(context, TOKENS_ASSET, tokens);

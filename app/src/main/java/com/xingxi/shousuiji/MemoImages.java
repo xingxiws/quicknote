@@ -65,13 +65,13 @@ final class MemoImages {
         Bitmap bitmap = null;
         try {
             if (source == null || !source.exists() || source.length() <= 0) {
-                throw new IOException("这张图片无法读取");
+                throw new IOException(L10n.tr("这张图片无法读取"));
             }
             BitmapFactory.Options bounds = new BitmapFactory.Options();
             bounds.inJustDecodeBounds = true;
             BitmapFactory.decodeFile(source.getAbsolutePath(), bounds);
             if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
-                throw new IOException("这张图片无法读取");
+                throw new IOException(L10n.tr("这张图片无法读取"));
             }
 
             int orientation = ExifInterface.ORIENTATION_NORMAL;
@@ -88,7 +88,7 @@ final class MemoImages {
             opts.inSampleSize = sample;
             opts.inPreferredConfig = Bitmap.Config.ARGB_8888;
             bitmap = BitmapFactory.decodeFile(source.getAbsolutePath(), opts);
-            if (bitmap == null) throw new IOException("这张图片无法读取");
+            if (bitmap == null) throw new IOException(L10n.tr("这张图片无法读取"));
 
             bitmap = rotate(bitmap, orientation);
             bitmap = scaleToMax(bitmap, MAX_SIDE);
@@ -112,7 +112,7 @@ final class MemoImages {
             return new Incoming(name, bitmap.getWidth(), bitmap.getHeight());
         } catch (Exception e) {
             if (e instanceof IOException) throw (IOException) e;
-            throw new IOException("图片处理失败", e);
+            throw new IOException(L10n.tr("图片处理失败"), e);
         } finally {
             if (bitmap != null) bitmap.recycle();
         }
@@ -122,13 +122,13 @@ final class MemoImages {
         File dir = MemoCameraProvider.cameraDir(c);
         File file = new File(dir, "camera_" + System.currentTimeMillis() + "_"
                 + UUID.randomUUID().toString().substring(0, 8) + ".jpg");
-        if (!file.createNewFile()) throw new IOException("无法创建拍照临时文件");
+        if (!file.createNewFile()) throw new IOException(L10n.tr("无法创建拍照临时文件"));
         return file;
     }
 
     static Incoming saveBitmap(Context c, Bitmap source) throws IOException {
         if (source == null || source.getWidth() <= 0 || source.getHeight() <= 0) {
-            throw new IOException("图片无法保存");
+            throw new IOException(L10n.tr("图片无法保存"));
         }
         Bitmap bitmap = source;
         if (Math.max(source.getWidth(), source.getHeight()) > MAX_SIDE) {
@@ -141,7 +141,7 @@ final class MemoImages {
         try {
             fos = new FileOutputStream(out);
             if (!bitmap.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, fos)) {
-                throw new IOException("图片保存失败");
+                throw new IOException(L10n.tr("图片保存失败"));
             }
             fos.flush();
             return new Incoming(name, bitmap.getWidth(), bitmap.getHeight());
@@ -263,13 +263,13 @@ final class MemoImages {
 
     static String importBackupFile(Context c, File source) throws IOException {
         if (source == null || !source.exists() || !source.isFile()) {
-            throw new IOException("备份里的图片不完整");
+            throw new IOException(L10n.tr("备份里的图片不完整"));
         }
         BitmapFactory.Options bounds = new BitmapFactory.Options();
         bounds.inJustDecodeBounds = true;
         BitmapFactory.decodeFile(source.getAbsolutePath(), bounds);
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
-            throw new IOException("备份里的图片损坏");
+            throw new IOException(L10n.tr("备份里的图片损坏"));
         }
         String name = "img_" + System.currentTimeMillis() + "_"
                 + UUID.randomUUID().toString().substring(0, 8) + ".jpg";
@@ -296,14 +296,14 @@ final class MemoImages {
 
     private static void copyLimited(Context c, Uri uri, File dest) throws IOException {
         InputStream in = c.getContentResolver().openInputStream(uri);
-        if (in == null) throw new IOException("打不开图片");
+        if (in == null) throw new IOException(L10n.tr("打不开图片"));
         try (InputStream input = in; OutputStream out = new FileOutputStream(dest)) {
             byte[] buf = new byte[8192];
             long total = 0;
             int n;
             while ((n = input.read(buf)) > 0) {
                 total += n;
-                if (total > MAX_SOURCE_BYTES) throw new IOException("图片太大");
+                if (total > MAX_SOURCE_BYTES) throw new IOException(L10n.tr("图片太大"));
                 out.write(buf, 0, n);
             }
         }
