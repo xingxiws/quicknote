@@ -110,6 +110,7 @@ public class MainActivity extends Activity {
 
     private NoteDb db;
     private LocalDate day = LocalDate.now();
+    private boolean followToday = true;
     private Skin skin;
     private float contentScale = 1f;
 
@@ -238,6 +239,7 @@ public class MainActivity extends Activity {
                 } catch (Exception ignored) {
                 }
             }
+            followToday = savedInstanceState.getBoolean("follow_today", true);
         }
         if (getIntent() != null) {
             String openDay = getIntent().getStringExtra("open_day");
@@ -247,9 +249,13 @@ public class MainActivity extends Activity {
                 } catch (Exception ignored) {
                 }
                 getIntent().removeExtra("open_day");
+                followToday = day.equals(LocalDate.now());
             }
         }
-        if (day.isAfter(LocalDate.now())) day = LocalDate.now();
+        if (day.isAfter(LocalDate.now())) {
+            day = LocalDate.now();
+            followToday = true;
+        }
 
         scanOldNotes();
         buildUi();
@@ -283,8 +289,10 @@ public class MainActivity extends Activity {
                 day = LocalDate.now();
             }
             intent.removeExtra("open_day");
+            followToday = day.equals(LocalDate.now());
         } else {
             day = LocalDate.now();
+            followToday = true;
         }
         refresh(0, false);
         if (intent.getBooleanExtra("open_summary", false)) {
@@ -297,6 +305,7 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString("day", day.toString());
+        outState.putBoolean("follow_today", followToday);
         if (input != null) outState.putString("draft", input.getText().toString());
     }
 
@@ -311,6 +320,11 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        LocalDate today = LocalDate.now();
+        if (followToday && !day.equals(today)) {
+            day = today;
+            refresh(0, false);
+        }
         if (ReminderScheduler.canScheduleExact(this)) {
             ReminderScheduler.schedule(this);
             ReminderScheduler.rescheduleAllNotes(this);
@@ -447,6 +461,7 @@ public class MainActivity extends Activity {
         todayBtn = makeAction(L10n.tr("今天"), skin.accent, 14);
         todayBtn.setOnClickListener(v -> {
             day = LocalDate.now();
+            followToday = true;
             refresh(0, false);
         });
         todayBtn.setVisibility(View.GONE);
@@ -470,6 +485,7 @@ public class MainActivity extends Activity {
         TextView prev = makeArrow("‹");
         prev.setOnClickListener(v -> {
             day = day.minusDays(1);
+            followToday = day.equals(LocalDate.now());
             refresh(-1, false);
         });
         dateRow.addView(prev);
@@ -502,6 +518,7 @@ public class MainActivity extends Activity {
         nextArrow.setOnClickListener(v -> {
             if (day.isBefore(LocalDate.now())) {
                 day = day.plusDays(1);
+                followToday = day.equals(LocalDate.now());
                 refresh(1, false);
             }
         });
@@ -1640,7 +1657,10 @@ public class MainActivity extends Activity {
 
     private void refresh(int direction, boolean keepScroll) {
         LocalDate today = LocalDate.now();
-        if (day.isAfter(today)) day = today;
+        if (day.isAfter(today)) {
+            day = today;
+            followToday = true;
+        }
         if (direction != 0) cancelVoskVoice();
 
         dateTitle.setText(dateText(day));
@@ -3102,6 +3122,7 @@ public class MainActivity extends Activity {
                     LocalDate picked = LocalDate.of(year, month + 1, dayOfMonth);
                     if (picked.isAfter(today)) picked = today;
                     day = picked;
+                    followToday = day.equals(today);
                     refresh(0, false);
                 },
                 day.getYear(), day.getMonthValue() - 1, day.getDayOfMonth());
@@ -3661,9 +3682,11 @@ public class MainActivity extends Activity {
                     hideKeyboard();
                     if (dx < 0) {
                         day = day.minusDays(1);
+                        followToday = day.equals(LocalDate.now());
                         refresh(-1, false);
                     } else if (day.isBefore(LocalDate.now())) {
                         day = day.plusDays(1);
+                        followToday = day.equals(LocalDate.now());
                         refresh(1, false);
                     }
                     return true;
