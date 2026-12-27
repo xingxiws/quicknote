@@ -33,9 +33,12 @@ import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
 import android.text.Editable;
 import android.text.InputType;
+import android.text.Layout;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.text.style.ForegroundColorSpan;
@@ -48,6 +51,7 @@ import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
+import android.view.ViewTreeObserver;
 import android.view.ViewParent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -124,6 +128,10 @@ public class MainActivity extends Activity {
     private TextView almanacFestivalsView;
     private TextView almanacLunarView;
     private TextView almanacYiJiView;
+    private TextView almanacExpandView;
+    private boolean almanacExpanded;
+    private LocalDate almanacDay;
+    private int almanacGeneration;
     private TextView todayBtn;
     private TextView nextArrow;
     private ImageView micBtn;
@@ -534,7 +542,7 @@ public class MainActivity extends Activity {
         almanacBox.setPadding(dp(28), 0, 0, dp(2));
 
         almanacFestivalsView = new TextView(this);
-        almanacFestivalsView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        almanacFestivalsView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
         almanacFestivalsView.setTextColor(skin.accent);
         almanacFestivalsView.setTypeface(Typeface.create(skin.face, Typeface.BOLD));
         almanacFestivalsView.setLetterSpacing(0.02f);
@@ -544,7 +552,7 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         almanacLunarView = new TextView(this);
-        almanacLunarView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        almanacLunarView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
         almanacLunarView.setTextColor(skin.sub);
         almanacLunarView.setTypeface(skin.face);
         almanacLunarView.setLetterSpacing(0.04f);
@@ -555,7 +563,7 @@ public class MainActivity extends Activity {
         almanacBox.addView(almanacLunarView, lunarLp);
 
         almanacYiJiView = new TextView(this);
-        almanacYiJiView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        almanacYiJiView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
         almanacYiJiView.setTextColor(skin.text);
         almanacYiJiView.setTypeface(skin.face);
         almanacYiJiView.setLineSpacing(0f, 1.25f);
@@ -563,6 +571,18 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         yijiLp.topMargin = dp(2);
         almanacBox.addView(almanacYiJiView, yijiLp);
+
+        almanacExpandView = makeAction(L10n.tr("展开全部"), skin.accent, 11);
+        almanacExpandView.setTypeface(skin.face);
+        almanacExpandView.setVisibility(View.GONE);
+        almanacExpandView.setOnClickListener(v -> {
+            almanacExpanded = !almanacExpanded;
+            updateAlmanac();
+        });
+        LinearLayout.LayoutParams expandLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        expandLp.topMargin = dp(1);
+        almanacBox.addView(almanacExpandView, expandLp);
 
         LinearLayout.LayoutParams almanacLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1968,11 +1988,17 @@ public class MainActivity extends Activity {
 
     private void updateAlmanac() {
         if (almanacLunarView == null) return;
+        if (!day.equals(almanacDay)) {
+            almanacDay = day;
+            almanacExpanded = false;
+        }
         Almanac.Info info = Almanac.of(day);
         if (!info.ok) {
             if (almanacFestivalsView != null) almanacFestivalsView.setVisibility(View.GONE);
             almanacLunarView.setVisibility(View.GONE);
             almanacYiJiView.setVisibility(View.GONE);
+            if (almanacExpandView != null) almanacExpandView.setVisibility(View.GONE);
+            almanacGeneration++;
             return;
         }
         almanacLunarView.setVisibility(View.VISIBLE);
@@ -1991,11 +2017,67 @@ public class MainActivity extends Activity {
             appendAlmanacItems(sb, L10n.tr("忌"), info.ji, deleteColor());
         }
         if (sb.length() == 0) {
+            almanacExpanded = false;
             almanacYiJiView.setVisibility(View.GONE);
+            if (almanacExpandView != null) almanacExpandView.setVisibility(View.GONE);
+            almanacGeneration++;
         } else {
             almanacYiJiView.setText(sb);
+            almanacYiJiView.setEllipsize(null);
+            almanacYiJiView.setMaxLines(almanacExpanded ? Integer.MAX_VALUE : 3);
             almanacYiJiView.setVisibility(View.VISIBLE);
+            if (almanacExpandView != null) almanacExpandView.setVisibility(View.GONE);
+            final int generation = ++almanacGeneration;
+            final CharSequence rendered = sb;
+            if (almanacYiJiView.getWidth() > 0) {
+                almanacYiJiView.post(() -> applyAlmanacOverflow(rendered, generation));
+            } else {
+                final ViewTreeObserver observer = almanacYiJiView.getViewTreeObserver();
+                observer.addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+                    @Override
+                    public void onGlobalLayout() {
+                        if (almanacYiJiView == null) return;
+                        ViewTreeObserver current = almanacYiJiView.getViewTreeObserver();
+                        if (current.isAlive()) current.removeOnGlobalLayoutListener(this);
+                        applyAlmanacOverflow(rendered, generation);
+                    }
+                });
+            }
         }
+    }
+
+    private void applyAlmanacOverflow(CharSequence rendered, int generation) {
+        if (almanacYiJiView == null || generation != almanacGeneration) return;
+        boolean overflow = almanacOverflows(rendered);
+        if (!overflow) almanacExpanded = false;
+        almanacYiJiView.setMaxLines((overflow && !almanacExpanded) ? 3 : Integer.MAX_VALUE);
+        if (almanacExpandView != null) {
+            if (overflow) {
+                almanacExpandView.setText(L10n.tr(almanacExpanded ? "收起" : "展开全部"));
+                almanacExpandView.setVisibility(View.VISIBLE);
+            } else {
+                almanacExpandView.setVisibility(View.GONE);
+            }
+        }
+    }
+
+    private boolean almanacOverflows(CharSequence text) {
+        if (almanacYiJiView == null || text == null) return false;
+        int width = almanacYiJiView.getWidth()
+                - almanacYiJiView.getCompoundPaddingLeft()
+                - almanacYiJiView.getCompoundPaddingRight();
+        if (width <= 0) return false;
+        TextPaint paint = almanacYiJiView.getPaint();
+        StaticLayout layout = StaticLayout.Builder
+                .obtain(text, 0, text.length(), paint, width)
+                .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+                .setLineSpacing(almanacYiJiView.getLineSpacingExtra(),
+                        almanacYiJiView.getLineSpacingMultiplier())
+                .setIncludePad(almanacYiJiView.getIncludeFontPadding())
+                .setBreakStrategy(almanacYiJiView.getBreakStrategy())
+                .setHyphenationFrequency(almanacYiJiView.getHyphenationFrequency())
+                .build();
+        return layout.getLineCount() > 3;
     }
 
     private void appendAlmanacItems(SpannableStringBuilder sb, String label,
@@ -2008,12 +2090,10 @@ public class MainActivity extends Activity {
         sb.setSpan(new StyleSpan(Typeface.BOLD), start, sb.length(),
                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         sb.append(" ");
-        int limit = Math.min(4, items.size());
-        for (int i = 0; i < limit; i++) {
+        for (int i = 0; i < items.size(); i++) {
             if (i > 0) sb.append(" ");
             sb.append(items.get(i));
         }
-        if (items.size() > limit) sb.append("…");
     }
 
     private String dateText(LocalDate d) {

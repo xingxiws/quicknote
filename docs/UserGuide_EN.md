@@ -30,6 +30,8 @@ In the Chinese interface, below the date, the app shows the day's lunar date and
 
 The Chinese interface shows the full lunar calendar, sexagenary cycle and zodiac, holidays, and auspicious/avoid entries; the English interface shows only the simple lunar date.
 
+In the Chinese interface, all auspicious/avoid entries are kept. Short lists show 2–3 lines; when they exceed 3 lines they start collapsed with “Show all”, and can be expanded and collapsed again.
+
 Chinese holidays include the Lunar New Year, Lantern Festival, Qingming, Dragon Boat Festival, Qixi, Mid-Autumn Festival, Double Ninth Festival, Laba Festival, Xiaonian, New Year's Eve, and other traditional holidays, plus the 24 solar terms and days such as New Year's Day, Arbor Day, Labor Day, Teachers' Day, and National Day. Well-known international holidays include Valentine's Day, April Fools' Day, Mother's Day, Father's Day, Halloween, Thanksgiving, Christmas Eve, Christmas, and Easter.
 
 The almanac, lunar calendar, and all holidays are calculated offline by local algorithms built into the app package; the app does not access the network.
@@ -112,6 +114,8 @@ Uninstalling the app or clearing its data deletes entries and notes on this devi
 
 Newest to oldest:
 
+- 1.6.02: Almanac auspicious/avoid entries are all kept; short lists show 2–3 lines, and longer lists can be expanded with “Show all” and collapsed again
+- 1.6.01: Fixed the app remaining on an old date after crossing midnight in the background, which hid the “pending from before” section on Today; returning now follows Today automatically
 - 1.2.02: Added in-app Chinese/English switching; the English interface shows Quick Note, hides voice input, and shows only a simple lunar date without the sexagenary cycle/zodiac, holidays, or auspicious/avoid entries; added an English user guide. English mode does not yet support voice, and English natural-language reminders are not yet supported, while numeric date/time reminders work
 - 1.2.01: Moved the 64dp round cat avatar on the About page from the right of the title to the right of the version and author lines, vertically centered
 - 1.1.01: Added a small round cat avatar to the right of the About page title
@@ -181,7 +185,7 @@ Newest to oldest:
 
 ## Version and feedback
 
-Current version: 1.2.02. The About page shows the build time after the version number.
+Current version: 1.6.02. The About page shows the build time after the version number.
 
 Feedback: xingxiws@gmail.com. You can also tap "Feedback" in the app's top-right ⋯ → "About" to send an email directly.
 

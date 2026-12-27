@@ -116,6 +116,7 @@ final class L10n {
         EN.put("1.2.01：关于页的 64dp 小圆猫头像从标题右侧移到版本号、作者两行右侧并垂直居中\n", "1.2.01: Moved the 64dp round cat avatar on the About page from the right of the title to the right of the version and author lines, vertically centered\n");
         EN.put("1.2.02：新增应用内中英切换；英文界面显示 Quick Note，隐藏语音输入，农历只保留简单日期并隐藏干支生肖、节日和宜忌；补充英文使用说明。英文模式暂不支持语音，英文自然语言提醒暂不支持，数字日期时间提醒可用\n", "1.2.02: Added in-app Chinese/English switching; the English interface shows Quick Note, hides voice input, and shows only a simple lunar date without the sexagenary cycle/zodiac, holidays, or auspicious/avoid entries; added an English user guide. English mode does not yet support voice, and English natural-language reminders are not yet supported, while numeric date/time reminders work\n");
         EN.put("1.6.01：修复应用在后台跨天后仍停在旧日期、导致今天页不显示“之前待完成”的问题；回到应用会自动跟随今天，手动翻看旧日期时保持不变\n", "1.6.01: Fixed the app remaining on an old date after crossing midnight in the background, which hid the “pending from before” section on Today; returning to the app now follows Today automatically, while a manually selected past date stays unchanged\n");
+        EN.put("1.6.02：黄历宜忌不再只显示前4项；完整内容短时显示2–3行，超过3行时先折叠并出现“展开全部”，点开看全后可“收起”\n", "1.6.02: Almanac auspicious/avoid entries are no longer limited to the first four; short content shows in 2–3 lines, and when it exceeds 3 lines it collapses first with a “Show all” control that can be expanded and collapsed again\n");
         EN.put("不用提醒的事，都放这里", "Everything that needs no reminder goes here");
         EN.put("不用提醒的，都放这里", "Anything without a reminder goes here");
         EN.put("不用提醒的，都放这里 · ", "Anything without a reminder goes here · ");
@@ -217,6 +218,7 @@ final class L10n {
         EN.put("导出失败：", "Export failed: ");
         EN.put("小", "Small");
         EN.put("展开全部 ", "Show all ");
+        EN.put("展开全部", "Show all");
         EN.put("已从剪贴板加到便签", "Added to notes from clipboard");
         EN.put("已导入 ", "Imported ");
         EN.put("已导出 ", "Exported ");
@@ -254,6 +256,7 @@ final class L10n {
         EN.put("搜索便签", "Search notes");
         EN.put("搜索便签内容…", "Search note content…");
         EN.put("收起 ▴", "Collapse ▴");
+        EN.put("收起", "Collapse");
         EN.put("改一改", "Edit");
         EN.put("改完保存，会重新识别提醒时间", "Saving changes will detect the reminder time again");
         EN.put("新建便签", "New note");
