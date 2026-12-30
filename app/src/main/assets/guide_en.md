@@ -120,6 +120,7 @@ Uninstalling the app or clearing its data deletes entries and notes on this devi
 
 Newest to oldest:
 
+- 1.9.03: Fixed the launch crash after installing 1.9.02; the pending version code is now stored locally and the cached APK is removed after a successful install
 - 1.9.02: Improved cleanup of the downloaded update APK; once installed, the cached APK is removed when returning to the app or on the next launch
 - 1.9.01: Added “Check for updates” to About; it checks the latest version in the public GitHub repository, shows update notes, downloads and verifies the APK, and allows installation after download with automatic deletion on success; network access is used only for update checks
 - 1.6.02: Almanac auspicious/avoid entries are all kept; short lists show 2–3 lines, and longer lists can be expanded with “Show all” and collapsed again
@@ -193,7 +194,7 @@ Newest to oldest:
 
 ## Version and feedback
 
-Current version: 1.9.02. The About page shows the build time after the version number.
+Current version: 1.9.03. The About page shows the build time after the version number.
 
 Feedback: xingxiws@gmail.com. You can also tap "Feedback" in the app's top-right ⋯ → "About" to send an email directly; “Check for updates” is in About too.
 

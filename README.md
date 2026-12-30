@@ -5,7 +5,7 @@
 **它是“随手记 + 便签”二合一**：时间线按日期随手记，便签随时记、随时插照片，还能直接调起相机拍一张就插进便签里。
 
 - 应用名：随手记（中文）/ Quick Note（英文）
-- 版本：1.9.02（versionCode 79）
+- 版本：1.9.03（versionCode 80）
 - 包名：`com.xingxi.shousuiji`
 - 系统要求：Android 8.0 及以上（minSdk 26）
 - 语言：中文 / English，可在软件内通过右上角 ⋯ → Language / 语言 切换，并保存在本机
