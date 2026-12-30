@@ -1,8 +1,8 @@
 {
-  "versionName": "1.9.07",
-  "versionCode": 84,
-  "apkUrl": "https://github.com/xingxiws/quicknote/releases/download/v1.9.07/quicknote-1.9.07.apk",
-  "sha256": "43e3a185158395d33c0b7eae3ee7cf834f770e830e4428ee5416420ced3c2c23",
-  "notes": "用于验证应用内更新流程的测试版本，无界面功能变化。",
-  "notes_en": "Test release for verifying the in-app update flow; no visible feature changes."
+  "versionName": "1.9.08",
+  "versionCode": 85,
+  "apkUrl": "https://github.com/xingxiws/quicknote/releases/download/v1.9.08/quicknote-1.9.08.apk",
+  "sha256": "73e125aec44b10e5b22c2560531be7834cc8bc24d0413c1bc398f971c3511843",
+  "notes": "修复点“立即安装”时跳到文件管理器或闪退；改用系统安装器的显式安装 Intent，并捕获异常。",
+  "notes_en": "Fixed the install button opening the file manager or crashing; it now targets the system package installer explicitly and reports launch errors."
 }
