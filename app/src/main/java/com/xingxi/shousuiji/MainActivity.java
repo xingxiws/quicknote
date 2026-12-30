@@ -125,6 +125,12 @@ public class MainActivity extends Activity {
     private boolean followToday = true;
     private final Handler updateHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService updateExecutor = Executors.newSingleThreadExecutor();
+    private final Runnable updateCleanupRunnable = new Runnable() {
+        @Override
+        public void run() {
+            cleanupInstalledUpdate();
+        }
+    };
     private boolean updateDownloading;
     private boolean updateAwaitingInstallPermission;
     private int updateDownloadedCode;
@@ -333,6 +339,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        updateHandler.removeCallbacks(updateCleanupRunnable);
         if (listening) cancelListening();
         voiceRequestId++;
         cancelVoskVoice();
@@ -346,12 +353,8 @@ public class MainActivity extends Activity {
             day = today;
             refresh(0, false);
         }
-        cleanupInstalledUpdate();
-        if (updateDownloadedCode > 0 && currentVersionCode() >= updateDownloadedCode) {
-            File cached = new File(getCacheDir(), UPDATE_FILE);
-            if (cached.exists()) cached.delete();
-            updateDownloadedCode = 0;
-        }
+        updateHandler.removeCallbacks(updateCleanupRunnable);
+        updateHandler.postDelayed(updateCleanupRunnable, 8000);
         if (updateAwaitingInstallPermission && Build.VERSION.SDK_INT >= 26
                 && getPackageManager().canRequestPackageInstalls()) {
             updateAwaitingInstallPermission = false;
@@ -2409,6 +2412,7 @@ public class MainActivity extends Activity {
 
     private void checkForUpdate() {
         if (updateDownloading) return;
+        cleanupInstalledUpdate();
         toast(L10n.tr("正在检查更新…"));
         updateExecutor.execute(() -> {
             try {

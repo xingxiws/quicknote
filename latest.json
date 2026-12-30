@@ -1,8 +1,8 @@
 {
-  "versionName": "1.9.04",
-  "versionCode": 81,
-  "apkUrl": "https://github.com/xingxiws/quicknote/releases/download/v1.9.04/quicknote-1.9.04.apk",
-  "sha256": "4e518741c9204d6ab32fea79cb0cc8ace0b87620cc44cd814f59a99b2b94d3a7",
-  "notes": "用于验证 App 内更新流程的测试版本，无界面功能变化。",
-  "notes_en": "Test release for verifying the in-app update flow; no visible feature changes."
+  "versionName": "1.9.05",
+  "versionCode": 82,
+  "apkUrl": "https://github.com/xingxiws/quicknote/releases/download/v1.9.05/quicknote-1.9.05.apk",
+  "sha256": "b1cb2073250264851e3ffa30ee853be70159dbfaa7079916f4d362747c767479",
+  "notes": "修复应用内更新安装后仍会闪退的问题；更新缓存改为应用稳定后或检查更新时清理。",
+  "notes_en": "Fixed the crash after installing an in-app update; update cache cleanup is deferred until the app is stable or when checking for updates."
 }
