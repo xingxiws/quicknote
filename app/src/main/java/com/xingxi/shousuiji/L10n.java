@@ -121,7 +121,7 @@ final class L10n {
         EN.put("1.9.02：完善检查更新后的安装包缓存清理；已安装成功的版本在回到应用或下次打开时自动删除缓存包\n", "1.9.02: Improved cleanup of the downloaded update APK; once the new version is installed, the cached APK is removed when returning to the app or on the next launch\n");
         EN.put("1.9.03：修复安装 1.9.02 后启动解析缓存安装包导致闪退的问题；改为在本地记住待安装版本号，安装成功后清理缓存包\n", "1.9.03: Fixed a crash on launching 1.9.02 caused by parsing the cached update APK; the app now remembers the pending version code locally and removes the cached APK after a successful install\n");
         EN.put("1.9.04：用于验证 App 内更新流程的测试版本，无界面功能变化\n", "1.9.04: Test release for verifying the in-app update flow; no visible feature changes\n");
-        EN.put("1.9.05：修复应用内更新安装后仍会闪退的问题；启动时不再立即删除更新缓存，改为应用稳定后或检查更新时清理\n", "1.9.05: Fixed the crash after installing an in-app update; the update cache is no longer deleted immediately at startup and is cleaned after the app is stable or when checking for updates\n");
+        EN.put("1.9.05：按赛程 App 的稳定做法回退更新清理改动，修复应用内更新安装后闪退\n", "1.9.05: Reverted the update-cleanup changes to match the stable Schedule app implementation, fixing the crash after installing an in-app update\n");
         EN.put("不用提醒的事，都放这里", "Everything that needs no reminder goes here");
         EN.put("不用提醒的，都放这里", "Anything without a reminder goes here");
         EN.put("不用提醒的，都放这里 · ", "Anything without a reminder goes here · ");

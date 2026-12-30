@@ -2,7 +2,7 @@
   "versionName": "1.9.05",
   "versionCode": 82,
   "apkUrl": "https://github.com/xingxiws/quicknote/releases/download/v1.9.05/quicknote-1.9.05.apk",
-  "sha256": "b1cb2073250264851e3ffa30ee853be70159dbfaa7079916f4d362747c767479",
-  "notes": "修复应用内更新安装后仍会闪退的问题；更新缓存改为应用稳定后或检查更新时清理。",
-  "notes_en": "Fixed the crash after installing an in-app update; update cache cleanup is deferred until the app is stable or when checking for updates."
+  "sha256": "227a65956f2f958fb89b6e0719d689679d31b6fb0fdeb0885a7dc79cc9a757f1",
+  "notes": "按赛程 App 的稳定做法回退更新清理改动，修复应用内更新安装后闪退。",
+  "notes_en": "Reverted the update-cleanup changes to match the stable Schedule app implementation, fixing the crash after installing an in-app update."
 }

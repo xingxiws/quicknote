@@ -120,7 +120,7 @@ Uninstalling the app or clearing its data deletes entries and notes on this devi
 
 Newest to oldest:
 
-- 1.9.05: Fixed the crash after installing an in-app update; update cache cleanup is deferred until the app is stable or the user checks for updates
+- 1.9.05: Reverted the update-cleanup changes to match the stable Schedule app implementation, fixing the crash after installing an in-app update
 - 1.9.04: Test release for verifying the in-app update flow; no visible feature changes
 - 1.9.03: Fixed the launch crash after installing 1.9.02; the pending version code is now stored locally and the cached APK is removed after a successful install
 - 1.9.02: Improved cleanup of the downloaded update APK; once installed, the cached APK is removed when returning to the app or on the next launch

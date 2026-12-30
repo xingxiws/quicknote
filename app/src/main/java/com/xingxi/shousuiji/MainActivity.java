@@ -117,20 +117,12 @@ public class MainActivity extends Activity {
     private static final String MODEL_DIR_NAME = "vosk-model-small-cn-0.22";
     private static final String UPDATE_AUTHORITY = "com.xingxi.shousuiji.updates";
     private static final String UPDATE_FILE = "quicknote-update.apk";
-    private static final String UPDATE_PREFS = "update";
-    private static final String UPDATE_PENDING_CODE = "pending_version_code";
 
     private NoteDb db;
     private LocalDate day = LocalDate.now();
     private boolean followToday = true;
     private final Handler updateHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService updateExecutor = Executors.newSingleThreadExecutor();
-    private final Runnable updateCleanupRunnable = new Runnable() {
-        @Override
-        public void run() {
-            cleanupInstalledUpdate();
-        }
-    };
     private boolean updateDownloading;
     private boolean updateAwaitingInstallPermission;
     private int updateDownloadedCode;
@@ -339,7 +331,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
-        updateHandler.removeCallbacks(updateCleanupRunnable);
         if (listening) cancelListening();
         voiceRequestId++;
         cancelVoskVoice();
@@ -353,8 +344,11 @@ public class MainActivity extends Activity {
             day = today;
             refresh(0, false);
         }
-        updateHandler.removeCallbacks(updateCleanupRunnable);
-        updateHandler.postDelayed(updateCleanupRunnable, 8000);
+        if (updateDownloadedCode > 0 && currentVersionCode() >= updateDownloadedCode) {
+            File cached = new File(getCacheDir(), UPDATE_FILE);
+            if (cached.exists()) cached.delete();
+            updateDownloadedCode = 0;
+        }
         if (updateAwaitingInstallPermission && Build.VERSION.SDK_INT >= 26
                 && getPackageManager().canRequestPackageInstalls()) {
             updateAwaitingInstallPermission = false;
@@ -2392,27 +2386,8 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void cleanupInstalledUpdate() {
-        int pending = getSharedPreferences(UPDATE_PREFS, MODE_PRIVATE)
-                .getInt(UPDATE_PENDING_CODE, 0);
-        if (pending > 0 && currentVersionCode() >= pending) {
-            File cached = new File(getCacheDir(), UPDATE_FILE);
-            if (cached.exists()) cached.delete();
-            getSharedPreferences(UPDATE_PREFS, MODE_PRIVATE).edit()
-                    .remove(UPDATE_PENDING_CODE).apply();
-            updateDownloadedCode = 0;
-        }
-    }
-
-    private void markUpdatePending(int code) {
-        getSharedPreferences(UPDATE_PREFS, MODE_PRIVATE).edit()
-                .putInt(UPDATE_PENDING_CODE, code).apply();
-        updateDownloadedCode = code;
-    }
-
     private void checkForUpdate() {
         if (updateDownloading) return;
-        cleanupInstalledUpdate();
         toast(L10n.tr("正在检查更新…"));
         updateExecutor.execute(() -> {
             try {
@@ -2453,7 +2428,7 @@ public class MainActivity extends Activity {
         }
         if (!cachedValid && cached.isFile()) cached.delete();
         final boolean useCached = cachedValid;
-        if (useCached) markUpdatePending(latestCode);
+        updateDownloadedCode = latestCode;
 
         final Dialog dialog = new Dialog(this, android.R.style.Theme_Translucent_NoTitleBar);
         FrameLayout root = sheetRoot();
@@ -2599,7 +2574,6 @@ public class MainActivity extends Activity {
                 updateHandler.post(() -> {
                     updateDownloading = false;
                     if (cancelled[0] || isFinishing()) return;
-                    markUpdatePending(updateDownloadedCode);
                     dialog.dismiss();
                     showUpdateInstallDialog(target);
                 });
