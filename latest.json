@@ -1,8 +1,8 @@
 {
-  "versionName": "1.9.09",
-  "versionCode": 86,
-  "apkUrl": "https://github.com/xingxiws/quicknote/releases/download/v1.9.09/quicknote-1.9.09.apk",
-  "sha256": "13c98f8e4b50b6e532dd558a585f221169834d62442fee1ffd66ae16b2ec7a7f",
-  "notes": "用于验证修正后的应用内更新安装流程，无界面功能变化。",
-  "notes_en": "Test release for verifying the corrected in-app update installation flow; no visible feature changes."
+  "versionName": "1.9.11",
+  "versionCode": 88,
+  "apkUrl": "https://github.com/xingxiws/quicknote/releases/download/v1.9.11/quicknote-1.9.11.apk",
+  "sha256": "769679b69c335d0e08fba363d1e451876ad49694ae1f02ce5d6503a03f74c2f8",
+  "notes": "用于验证补上安装权限后的应用内更新流程，无界面功能变化。",
+  "notes_en": "Test release for verifying the in-app update flow after adding the install permission; no visible feature changes."
 }
