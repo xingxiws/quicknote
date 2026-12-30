@@ -1,6 +1,6 @@
 # Quick Note User Guide
 
-Quick Note keeps all its data on this device. Daily timeline entries and notes are stored in the app's private directory, and the app does not request network permission. There are no accounts, cloud sync, ads, or analytics.
+Quick Note keeps all its data on this device. Daily timeline entries and notes are stored in the app's private directory; the app accesses the network only when you tap “Check for updates” in About. There are no accounts, cloud sync, ads, or analytics.
 
 ## How to use
 
@@ -34,13 +34,19 @@ In the Chinese interface, all auspicious/avoid entries are kept. Short lists sho
 
 Chinese holidays include the Lunar New Year, Lantern Festival, Qingming, Dragon Boat Festival, Qixi, Mid-Autumn Festival, Double Ninth Festival, Laba Festival, Xiaonian, New Year's Eve, and other traditional holidays, plus the 24 solar terms and days such as New Year's Day, Arbor Day, Labor Day, Teachers' Day, and National Day. Well-known international holidays include Valentine's Day, April Fools' Day, Mother's Day, Father's Day, Halloween, Thanksgiving, Christmas Eve, Christmas, and Easter.
 
-The almanac, lunar calendar, and all holidays are calculated offline by local algorithms built into the app package; the app does not access the network.
+The almanac, lunar calendar, and all holidays are calculated offline by local algorithms built into the app package; no network is used for the calculation.
 
 ## Exiting
 
 Pressing the system Back button on the day page, or swiping back from the screen edge, opens an exit confirmation panel: choose "Exit" to close Quick Note or "Keep writing" to return to the page. The top bar no longer has an exit button, so it is not crowded together with the summary and menu.
 
 Entries and notes are saved automatically on this device and are still there next time. If there is unsent text in the input field, the confirmation panel warns that it will be lost. When the notes drawer or another panel is open, the Back button closes that first; pressing it again opens the exit confirmation.
+
+## Checking for updates
+
+Tap ⋯ in the top-right corner, then “About”, and tap “Check for updates”. The app reads the version information from the public GitHub repository `xingxiws/quicknote`. If a newer version exists, it shows the release notes, and after confirmation downloads the APK and verifies its SHA-256. After downloading, tap “Install” and confirm with the system; the downloaded APK is automatically deleted after a successful install. If there is no newer version, it says that the app is already up to date.
+
+The app accesses the network only to check for and download updates; entries, notes, voice recognition, and almanac calculations do not upload data.
 
 ## Time labels and reminders
 
@@ -88,7 +94,7 @@ Backup files are plain text, so keep them safe. If a file is corrupted or has th
 
 ## Data and privacy
 
-Entries and notes are stored only in this phone's app-private directory. The app has no network permission and no accounts, cloud sync, ads, or analytics.
+Entries and notes are stored only in this phone's app-private directory. The app accesses the network only to check for updates on the public GitHub repository; there are no accounts, cloud sync, ads, or analytics, and entries, notes, and voice are never uploaded.
 
 In the Chinese interface, voice input uses the fully local voice pack bundled in the app package and does not invoke the keyboard's voice input. The new version uses a small streaming Chinese model; whether its accuracy is sufficient depends on your own speaking tests. The app does not keep original recordings, only the recognized text.
 
@@ -96,7 +102,7 @@ Links in date entries, notes, and the summary page open in an external browser.
 
 ## Fully offline voice pack
 
-Quick Note includes a complete offline voice pack. The model is `sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01`, a small streaming Chinese model with model files of about 26 MB, plus the sherpa-onnx runtime. Speech recognition runs entirely on this device; the app has no `INTERNET` permission, does not depend on the network, and never uploads recordings or recognition results.
+Quick Note includes a complete offline voice pack. The model is `sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01`, a small streaming Chinese model with model files of about 26 MB, plus the sherpa-onnx runtime. Speech recognition runs entirely on this device and does not depend on the network, and recordings or recognition results are never uploaded; the app uses the network only for update checks.
 
 In the Chinese interface, the first time you tap the large microphone at the bottom or the round "Voice input" button on the note edit page, the app unpacks the model into its internal directory, which takes a moment; after that it works even offline. The app package is over 60 MB, mostly the local voice model, runtime, and bundled LXGW WenKai font.
 
@@ -114,6 +120,7 @@ Uninstalling the app or clearing its data deletes entries and notes on this devi
 
 Newest to oldest:
 
+- 1.9.01: Added “Check for updates” to About; it checks the latest version in the public GitHub repository, shows update notes, downloads and verifies the APK, and allows installation after download with automatic deletion on success; network access is used only for update checks
 - 1.6.02: Almanac auspicious/avoid entries are all kept; short lists show 2–3 lines, and longer lists can be expanded with “Show all” and collapsed again
 - 1.6.01: Fixed the app remaining on an old date after crossing midnight in the background, which hid the “pending from before” section on Today; returning now follows Today automatically
 - 1.2.02: Added in-app Chinese/English switching; the English interface shows Quick Note, hides voice input, and shows only a simple lunar date without the sexagenary cycle/zodiac, holidays, or auspicious/avoid entries; added an English user guide. English mode does not yet support voice, and English natural-language reminders are not yet supported, while numeric date/time reminders work
@@ -185,9 +192,9 @@ Newest to oldest:
 
 ## Version and feedback
 
-Current version: 1.6.02. The About page shows the build time after the version number.
+Current version: 1.9.01. The About page shows the build time after the version number.
 
-Feedback: xingxiws@gmail.com. You can also tap "Feedback" in the app's top-right ⋯ → "About" to send an email directly.
+Feedback: xingxiws@gmail.com. You can also tap "Feedback" in the app's top-right ⋯ → "About" to send an email directly; “Check for updates” is in About too.
 
 Almanac: lunar-java (MIT, 6tail)
 

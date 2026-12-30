@@ -1,0 +1,8 @@
+{
+  "versionName": "1.9.01",
+  "versionCode": 78,
+  "apkUrl": "https://github.com/xingxiws/quicknote/releases/download/v1.9.01/quicknote-1.9.01.apk",
+  "sha256": "d845ef62d98b4a0c98a1422fab5bd7b6b248211f507f3ef3835899eba75bcb3d",
+  "notes": "关于页新增“检查更新”：可从 GitHub 公开仓库检查最新版本、查看更新说明、下载并校验 APK，下载后可安装，安装成功后自动删除安装包。",
+  "notes_en": "Added “Check for updates” to About: checks the latest version in the public GitHub repository, shows update notes, downloads and verifies the APK, and deletes it after a successful install."
+}

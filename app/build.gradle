@@ -16,8 +16,8 @@ android {
         applicationId "com.xingxi.shousuiji"
         minSdk 26
         targetSdk 34
-        versionCode 77
-        versionName "1.6.02"
+        versionCode 78
+        versionName "1.9.01"
     }
 
     signingConfigs {

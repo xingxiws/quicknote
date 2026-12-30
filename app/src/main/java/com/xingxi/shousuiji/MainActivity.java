@@ -12,6 +12,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.pm.PackageInfo;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -64,6 +65,7 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -92,6 +94,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.function.IntConsumer;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -111,10 +115,17 @@ public class MainActivity extends Activity {
     private static final String[] WEEKDAYS = {L10n.tr("周一"), L10n.tr("周二"), L10n.tr("周三"), L10n.tr("周四"), L10n.tr("周五"), L10n.tr("周六"), L10n.tr("周日")};
     private static final String MODEL_ASSET = "vosk-model-small-cn-0.22.zip";
     private static final String MODEL_DIR_NAME = "vosk-model-small-cn-0.22";
+    private static final String UPDATE_AUTHORITY = "com.xingxi.shousuiji.updates";
+    private static final String UPDATE_FILE = "quicknote-update.apk";
 
     private NoteDb db;
     private LocalDate day = LocalDate.now();
     private boolean followToday = true;
+    private final Handler updateHandler = new Handler(Looper.getMainLooper());
+    private final ExecutorService updateExecutor = Executors.newSingleThreadExecutor();
+    private boolean updateDownloading;
+    private boolean updateAwaitingInstallPermission;
+    private int updateDownloadedCode;
     private Skin skin;
     private float contentScale = 1f;
 
@@ -333,6 +344,16 @@ public class MainActivity extends Activity {
             day = today;
             refresh(0, false);
         }
+        if (updateDownloadedCode > 0 && currentVersionCode() >= updateDownloadedCode) {
+            File cached = new File(getCacheDir(), UPDATE_FILE);
+            if (cached.exists()) cached.delete();
+            updateDownloadedCode = 0;
+        }
+        if (updateAwaitingInstallPermission && Build.VERSION.SDK_INT >= 26
+                && getPackageManager().canRequestPackageInstalls()) {
+            updateAwaitingInstallPermission = false;
+            installUpdateApk(new File(getCacheDir(), UPDATE_FILE));
+        }
         if (ReminderScheduler.canScheduleExact(this)) {
             ReminderScheduler.schedule(this);
             ReminderScheduler.rescheduleAllNotes(this);
@@ -351,6 +372,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        updateHandler.removeCallbacksAndMessages(null);
+        updateExecutor.shutdownNow();
         stopMemoDragScroll();
         draggingMemoId = -1L;
         if (recognizer != null) {
@@ -2353,6 +2376,306 @@ public class MainActivity extends Activity {
         }
     }
 
+    private int currentVersionCode() {
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            if (Build.VERSION.SDK_INT >= 28) return (int) info.getLongVersionCode();
+            return info.versionCode;
+        } catch (Exception ignored) {
+            return 0;
+        }
+    }
+
+    private void checkForUpdate() {
+        if (updateDownloading) return;
+        toast(L10n.tr("正在检查更新…"));
+        updateExecutor.execute(() -> {
+            try {
+                final JSONObject latest = UpdateClient.fetchLatest();
+                updateHandler.post(() -> {
+                    if (!isFinishing()) handleLatestUpdate(latest);
+                });
+            } catch (final Exception e) {
+                updateHandler.post(() -> {
+                    if (!isFinishing()) toast(L10n.tr("检查更新失败，请稍后重试"));
+                });
+            }
+        });
+    }
+
+    private void handleLatestUpdate(final JSONObject latest) {
+        int latestCode = latest.optInt("versionCode", 0);
+        if (latestCode <= currentVersionCode()) {
+            toast(L10n.tr("当前已是最新版本"));
+            return;
+        }
+        final String versionName = latest.optString("versionName", "");
+        String notes = latest.optString(L10n.isEnglish() ? "notes_en" : "notes", "");
+        if (notes.isEmpty()) notes = latest.optString("notes", "");
+        final String apkUrl = latest.optString("apkUrl", "");
+        if (apkUrl.isEmpty()) {
+            toast(L10n.tr("检查更新失败，请稍后重试"));
+            return;
+        }
+        final File cached = new File(getCacheDir(), UPDATE_FILE);
+        boolean cachedValid = false;
+        String expectedSha = latest.optString("sha256", "");
+        if (cached.isFile() && !expectedSha.isEmpty()) {
+            try {
+                cachedValid = expectedSha.equalsIgnoreCase(UpdateClient.fileSha256(cached));
+            } catch (Exception ignored) {
+            }
+        }
+        if (!cachedValid && cached.isFile()) cached.delete();
+        final boolean useCached = cachedValid;
+        updateDownloadedCode = latestCode;
+
+        final Dialog dialog = new Dialog(this, android.R.style.Theme_Translucent_NoTitleBar);
+        FrameLayout root = sheetRoot();
+        LinearLayout card = sheetCard();
+        card.setPadding(dp(20), dp(12), dp(20), dp(18));
+        addSheetHandle(card);
+        card.addView(updateText(L10n.tr("发现新版本"), 19, skin.text, true));
+        TextView badge = updateText(L10n.tr("版本 ") + versionName, 12, skin.accent, true);
+        badge.setPadding(dp(10), dp(4), dp(10), dp(4));
+        badge.setBackground(roundBg(skin.chipBg, 12));
+        LinearLayout.LayoutParams badgeLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        badgeLp.topMargin = dp(8);
+        card.addView(badge, badgeLp);
+        if (!notes.isEmpty()) {
+            TextView note = updateText(notes, 13, skin.sub, false);
+            note.setLineSpacing(dp(3), 1.25f);
+            LinearLayout.LayoutParams noteLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            noteLp.topMargin = dp(12);
+            card.addView(note, noteLp);
+        }
+        TextView hint = updateText(L10n.tr(useCached
+                        ? "该版本已下载完成，点击“立即安装”后由系统确认；安装成功后自动删除安装包。"
+                        : "下载完成后点击确认安装，安装成功后自动删除安装包。"),
+                12, skin.sub, false);
+        hint.setLineSpacing(dp(2), 1.2f);
+        LinearLayout.LayoutParams hintLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        hintLp.topMargin = dp(12);
+        card.addView(hint, hintLp);
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        TextView cancel = sheetPill(L10n.tr("取消"), skin.sub, skin.chipBg, v -> dialog.dismiss());
+        row.addView(cancel, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView download = sheetPill(L10n.tr(useCached ? "立即安装" : "下载更新"),
+                skin.onAccent, skin.accent, v -> {
+                    dialog.dismiss();
+                    if (useCached) installUpdateApk(cached);
+                    else startUpdateDownload(latest);
+                });
+        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        dlp.leftMargin = dp(8);
+        row.addView(download, dlp);
+        LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rowLp.topMargin = dp(18);
+        card.addView(row, rowLp);
+
+        root.addView(card, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        dialog.setContentView(root);
+        dialog.setCanceledOnTouchOutside(true);
+        styleSheetWindow(dialog);
+        dialog.show();
+    }
+
+    private void startUpdateDownload(final JSONObject latest) {
+        if (updateDownloading) return;
+        final String apkUrl = latest.optString("apkUrl", "");
+        if (apkUrl.isEmpty()) {
+            toast(L10n.tr("下载失败，请稍后重试"));
+            return;
+        }
+        updateDownloading = true;
+        updateDownloadedCode = latest.optInt("versionCode", 0);
+        final boolean[] cancelled = {false};
+        final Dialog dialog = new Dialog(this, android.R.style.Theme_Translucent_NoTitleBar);
+        FrameLayout root = sheetRoot();
+        LinearLayout card = sheetCard();
+        card.setPadding(dp(20), dp(12), dp(20), dp(18));
+        addSheetHandle(card);
+        card.addView(updateText(L10n.tr("正在下载更新"), 19, skin.text, true));
+        TextView version = updateText(L10n.tr("版本 ") + latest.optString("versionName", ""),
+                12, skin.sub, false);
+        LinearLayout.LayoutParams versionLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        versionLp.topMargin = dp(6);
+        card.addView(version, versionLp);
+
+        final ProgressBar progressBar = new ProgressBar(this, null,
+                android.R.attr.progressBarStyleHorizontal);
+        progressBar.setMax(100);
+        progressBar.setProgress(0);
+        progressBar.setIndeterminate(false);
+        if (Build.VERSION.SDK_INT >= 21) {
+            progressBar.setProgressTintList(ColorStateList.valueOf(skin.accent));
+            progressBar.setProgressBackgroundTintList(ColorStateList.valueOf(skin.chipBg));
+        }
+        LinearLayout.LayoutParams progressLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(4));
+        progressLp.topMargin = dp(16);
+        card.addView(progressBar, progressLp);
+
+        final TextView progressText = updateText(L10n.tr("正在准备下载…"), 12, skin.sub, false);
+        progressText.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams textLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        textLp.topMargin = dp(8);
+        card.addView(progressText, textLp);
+
+        TextView cancel = sheetPill(L10n.tr("取消下载"), skin.sub, skin.chipBg, v -> {
+            cancelled[0] = true;
+            updateDownloading = false;
+            dialog.dismiss();
+            toast(L10n.tr("已取消下载"));
+        });
+        LinearLayout.LayoutParams cancelLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cancelLp.topMargin = dp(10);
+        card.addView(cancel, cancelLp);
+
+        root.addView(card, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        dialog.setContentView(root);
+        dialog.setCancelable(false);
+        styleSheetWindow(dialog);
+        dialog.show();
+
+        updateExecutor.execute(() -> {
+            final File target = new File(getCacheDir(), UPDATE_FILE);
+            try {
+                UpdateClient.download(apkUrl, target, latest.optString("sha256", ""),
+                        new UpdateClient.Progress() {
+                            @Override
+                            public void onProgress(final long done, final long total) {
+                                updateHandler.post(() -> {
+                                    if (cancelled[0] || isFinishing()) return;
+                                    if (total > 0) {
+                                        int percent = (int) Math.min(100, done * 100 / total);
+                                        progressBar.setProgress(percent);
+                                        progressText.setText(L10n.tr("已下载 ") + percent + "% · "
+                                                + formatBytes(done) + " / " + formatBytes(total));
+                                    } else {
+                                        progressText.setText(L10n.tr("已下载 ") + formatBytes(done));
+                                    }
+                                });
+                            }
+                        }, cancelled);
+                updateHandler.post(() -> {
+                    updateDownloading = false;
+                    if (cancelled[0] || isFinishing()) return;
+                    dialog.dismiss();
+                    showUpdateInstallDialog(target);
+                });
+            } catch (InterruptedException ignored) {
+                updateHandler.post(() -> {
+                    updateDownloading = false;
+                    if (!cancelled[0] && !isFinishing()) dialog.dismiss();
+                });
+            } catch (Exception e) {
+                updateHandler.post(() -> {
+                    updateDownloading = false;
+                    if (!cancelled[0] && !isFinishing()) {
+                        dialog.dismiss();
+                        toast(L10n.tr("下载失败，请稍后重试"));
+                    }
+                });
+            }
+        });
+    }
+
+    private void showUpdateInstallDialog(final File apk) {
+        final Dialog dialog = new Dialog(this, android.R.style.Theme_Translucent_NoTitleBar);
+        FrameLayout root = sheetRoot();
+        LinearLayout card = sheetCard();
+        card.setPadding(dp(20), dp(12), dp(20), dp(18));
+        addSheetHandle(card);
+        card.addView(updateText(L10n.tr("下载完成"), 19, skin.text, true));
+        TextView message = updateText(L10n.tr("新版本已下载。点击“安装”后将打开系统安装确认界面，安装成功后会自动删除安装包，不占用手机存储空间。"),
+                13, skin.sub, false);
+        message.setLineSpacing(dp(3), 1.25f);
+        LinearLayout.LayoutParams messageLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        messageLp.topMargin = dp(10);
+        card.addView(message, messageLp);
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        TextView later = sheetPill(L10n.tr("稍后"), skin.sub, skin.chipBg, v -> dialog.dismiss());
+        row.addView(later, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView install = sheetPill(L10n.tr("安装"), skin.onAccent, skin.accent, v -> {
+            dialog.dismiss();
+            installUpdateApk(apk);
+        });
+        LinearLayout.LayoutParams installLp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        installLp.leftMargin = dp(8);
+        row.addView(install, installLp);
+        LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rowLp.topMargin = dp(18);
+        card.addView(row, rowLp);
+
+        root.addView(card, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        dialog.setContentView(root);
+        dialog.setCanceledOnTouchOutside(true);
+        styleSheetWindow(dialog);
+        dialog.show();
+    }
+
+    private void installUpdateApk(File apk) {
+        if (!apk.isFile()) {
+            toast(L10n.tr("安装包不存在"));
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 26
+                && !getPackageManager().canRequestPackageInstalls()) {
+            updateAwaitingInstallPermission = true;
+            toast(L10n.tr("请允许本应用安装未知应用后，再点一次安装"));
+            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + getPackageName())));
+            return;
+        }
+        Uri uri = Uri.parse("content://" + UPDATE_AUTHORITY + "/" + apk.getName());
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setDataAndType(uri, "application/vnd.android.package-archive");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                | Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            toast(L10n.tr("没有可用的安装器"));
+        }
+    }
+
+    private TextView updateText(String text, float sp, int color, boolean bold) {
+        TextView view = new TextView(this);
+        view.setText(text);
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+        view.setTextColor(color);
+        view.setTypeface(bold ? Typeface.create(skin.face, Typeface.BOLD) : skin.face);
+        view.setLineSpacing(0f, 1.25f);
+        return view;
+    }
+
+    private String formatBytes(long bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return String.format(Locale.US, "%.1f KB", bytes / 1024.0);
+        return String.format(Locale.US, "%.2f MB", bytes / 1048576.0);
+    }
+
     private void showAbout() {
         hideKeyboard();
         final Dialog dialog = new Dialog(this, android.R.style.Theme_Translucent_NoTitleBar);
@@ -2434,23 +2757,37 @@ public class MainActivity extends Activity {
         slp.topMargin = dp(10);
         card.addView(scroll, slp);
 
-        LinearLayout buttons = new LinearLayout(this);
-        buttons.setOrientation(LinearLayout.HORIZONTAL);
         int feedbackBg = mix(skin.chipBg, skin.accent, skin.dark ? 0.26f : 0.18f);
+        LinearLayout actionRow = new LinearLayout(this);
+        actionRow.setOrientation(LinearLayout.HORIZONTAL);
+        TextView checkUpdate = sheetPill(L10n.tr("检查更新"), skin.onAccent, skin.accent, v -> {
+            dialog.dismiss();
+            checkForUpdate();
+        });
+        LinearLayout.LayoutParams cup = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        actionRow.addView(checkUpdate, cup);
         TextView feedback = sheetPill(L10n.tr("问题反馈"), skin.accent, feedbackBg, v -> {
             dialog.dismiss();
             emailFeedback();
         });
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        buttons.addView(feedback, blp);
+        flp.leftMargin = dp(10);
+        actionRow.addView(feedback, flp);
+        LinearLayout.LayoutParams actionLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        actionLp.topMargin = dp(14);
+        card.addView(actionRow, actionLp);
+
+        LinearLayout buttons = new LinearLayout(this);
+        buttons.setOrientation(LinearLayout.HORIZONTAL);
         TextView ok = sheetPill(L10n.tr("知道了"), skin.onAccent, skin.accent, v -> dialog.dismiss());
-        blp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        blp.leftMargin = dp(10);
-        buttons.addView(ok, blp);
+        buttons.addView(ok, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         LinearLayout.LayoutParams btnLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        btnLp.topMargin = dp(14);
+        btnLp.topMargin = dp(10);
         card.addView(buttons, btnLp);
 
         root.addView(card, new FrameLayout.LayoutParams(
