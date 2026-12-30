@@ -344,6 +344,7 @@ public class MainActivity extends Activity {
             day = today;
             refresh(0, false);
         }
+        cleanupInstalledUpdateCache();
         if (updateDownloadedCode > 0 && currentVersionCode() >= updateDownloadedCode) {
             File cached = new File(getCacheDir(), UPDATE_FILE);
             if (cached.exists()) cached.delete();
@@ -2383,6 +2384,23 @@ public class MainActivity extends Activity {
             return info.versionCode;
         } catch (Exception ignored) {
             return 0;
+        }
+    }
+
+    private void cleanupInstalledUpdateCache() {
+        File cached = new File(getCacheDir(), UPDATE_FILE);
+        if (!cached.isFile()) return;
+        try {
+            PackageInfo archive = getPackageManager()
+                    .getPackageArchiveInfo(cached.getAbsolutePath(), 0);
+            if (archive == null) return;
+            int updateCode = Build.VERSION.SDK_INT >= 28
+                    ? (int) archive.getLongVersionCode() : archive.versionCode;
+            if (currentVersionCode() >= updateCode) {
+                cached.delete();
+                updateDownloadedCode = 0;
+            }
+        } catch (Exception ignored) {
         }
     }
 

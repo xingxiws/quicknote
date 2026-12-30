@@ -118,6 +118,7 @@ final class L10n {
         EN.put("1.6.01：修复应用在后台跨天后仍停在旧日期、导致今天页不显示“之前待完成”的问题；回到应用会自动跟随今天，手动翻看旧日期时保持不变\n", "1.6.01: Fixed the app remaining on an old date after crossing midnight in the background, which hid the “pending from before” section on Today; returning to the app now follows Today automatically, while a manually selected past date stays unchanged\n");
         EN.put("1.6.02：黄历宜忌不再只显示前4项；完整内容短时显示2–3行，超过3行时先折叠并出现“展开全部”，点开看全后可“收起”\n", "1.6.02: Almanac auspicious/avoid entries are no longer limited to the first four; short content shows in 2–3 lines, and when it exceeds 3 lines it collapses first with a “Show all” control that can be expanded and collapsed again\n");
         EN.put("1.9.01：关于页新增“检查更新”；可从 GitHub 公开仓库检查最新版本、查看更新说明、下载并校验安装包，下载完成可安装，安装成功后自动删除安装包；仅检查更新时联网\n", "1.9.01: Added “Check for updates” to the About page; it checks the latest version from the public GitHub repository, shows update notes, downloads and verifies the APK, and allows installation after download; the APK is deleted after a successful install. The app accesses the network only for update checks\n");
+        EN.put("1.9.02：完善检查更新后的安装包缓存清理；已安装成功的版本在回到应用或下次打开时自动删除缓存包\n", "1.9.02: Improved cleanup of the downloaded update APK; once the new version is installed, the cached APK is removed when returning to the app or on the next launch\n");
         EN.put("不用提醒的事，都放这里", "Everything that needs no reminder goes here");
         EN.put("不用提醒的，都放这里", "Anything without a reminder goes here");
         EN.put("不用提醒的，都放这里 · ", "Anything without a reminder goes here · ");
