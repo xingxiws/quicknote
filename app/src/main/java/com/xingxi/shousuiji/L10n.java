@@ -120,6 +120,7 @@ final class L10n {
         EN.put("1.9.01：关于页新增“检查更新”；可从 GitHub 公开仓库检查最新版本、查看更新说明、下载并校验安装包，下载完成可安装，安装成功后自动删除安装包；仅检查更新时联网\n", "1.9.01: Added “Check for updates” to the About page; it checks the latest version from the public GitHub repository, shows update notes, downloads and verifies the APK, and allows installation after download; the APK is deleted after a successful install. The app accesses the network only for update checks\n");
         EN.put("1.9.02：完善检查更新后的安装包缓存清理；已安装成功的版本在回到应用或下次打开时自动删除缓存包\n", "1.9.02: Improved cleanup of the downloaded update APK; once the new version is installed, the cached APK is removed when returning to the app or on the next launch\n");
         EN.put("1.9.03：修复安装 1.9.02 后启动解析缓存安装包导致闪退的问题；改为在本地记住待安装版本号，安装成功后清理缓存包\n", "1.9.03: Fixed a crash on launching 1.9.02 caused by parsing the cached update APK; the app now remembers the pending version code locally and removes the cached APK after a successful install\n");
+        EN.put("1.9.04：用于验证 App 内更新流程的测试版本，无界面功能变化\n", "1.9.04: Test release for verifying the in-app update flow; no visible feature changes\n");
         EN.put("不用提醒的事，都放这里", "Everything that needs no reminder goes here");
         EN.put("不用提醒的，都放这里", "Anything without a reminder goes here");
         EN.put("不用提醒的，都放这里 · ", "Anything without a reminder goes here · ");
